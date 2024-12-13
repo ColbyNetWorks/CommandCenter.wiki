@@ -1,5 +1,3 @@
-###### [Return:](README.md)
-  
 ###### Export Shared Mailboxes Script</summary>
 
   ```powershell
