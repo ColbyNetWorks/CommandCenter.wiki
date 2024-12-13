@@ -11,7 +11,7 @@ This document contains a list of commonly used IT commands along with their purp
 | `register-dnsclient` | Configures DNS client for dynamic updates |
 | `ipconfig /registerdns` | Refreshes DNS records |
 | `wmic product where "name like 'Forti%%'"` | Uninstalls Forti software (reboots PC) |
-| `ssh -i "c:\users\username\sh\productionec2instances.pem" <br> username@10.10.10.10 -p 404` | SSH to a Linux box |
+| `ssh -i "c:\users\username\sh\productionec2instances.pem" `<br>` username@10.10.10.10 -p 404` | SSH to a Linux box |
 | `route print > C:\route_output.txt` | Save route print to a file |
 | `DISM /Online /Cleanup-Image /RestoreHealth` | Clean up Windows image |
 | `dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0` | Add fax and scan capabilities to Windows |
