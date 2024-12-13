@@ -17,12 +17,12 @@ This document contains a list of commonly used IT commands along with their purp
 | `dism /Online /Add-Capability /CapabilityName:Print.Fax.Scan~~~~0.0.1.0` | Add fax and scan capabilities to Windows |
 | `gpresult /user DOMAIN\username /h c:\Temp\rep.html` | Get Group Policy result for a user |
 | `pathping 192.168.104.42` | Ping path to an IP address |
-| `Add-AppxPackage -Path C:\Users\Username\Downloads\MSTeams-x64.msix` | Install Teams MSXI via PowerShell |
+| `Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix` | Install Teams MSXI via PowerShell |
 | `nslookup somehost.sr.com 10.128.80.219` | Test DNS from a specific server |
 | `start-adsyncsynccycle -policytype delta` | Run a delta sync for AD synchronization |
 | `Start-ADSyncSyncCycle -PolicyType Initial` | Run an initial sync for AD synchronization |
 | `nltest /dsgetdc:yourdomain.com` | Test connectivity to the domain controller |
-| `https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/d1dace4d-d5b0-40ef-abd2-f36cd2762326` | Use to download script from Intune |
+| `https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/abd2-f36cd2762326` | Use to download script from Intune |
 | `manage-bde -status` | Get BitLocker status |
 | `manage-bde -protectors -delete C: -Type TPMAndPIN` | Remove BitLocker TPM and PIN protector |
 | `manage-bde -protectors -add C: -TPM` | Add BitLocker TPM protector |
@@ -39,11 +39,11 @@ This document contains a list of commonly used IT commands along with their purp
 | `net use G: /delete` | Remove mapped drive G: |
 | `net use G: "\domain.com\DFSR_Data\G_aocdata" /persistent:yes` | Map network drive to DFS share |
 | `Remove-PSDrive -Name G -ErrorAction SilentlyContinue` | Remove mapped drive G |
-| `New-PSDrive -Name G -PSProvider FileSystem -Root "\aoc.ads\DFSR_Data\G_aocdata" -Persist` | Map network drive G via PowerShell |
+| `New-PSDrive -Name G -PSProvider FileSystem -Root "\domain.local\data" -Persist` | Map network drive G via PowerShell |
 | `Install-Module PSWindowsUpdate` | Install the Windows Update module for PowerShell |
 | `Get-WindowsUpdates` | Get a list of available Windows updates |
 | `Install-WindowsUpdates` | Install available Windows updates |
-| `robocopy "C:\Users\username\Downloads" "C:\Users\username\OneDrive\Downloads" /MIR` | Sync files between directories |
+| `robocopy "C:\Users\username\Downloads" "C:\Users\username\dest" /MIR` | Sync files between directories |
 | `tasklist /svc` | Display running services |
 | `whoami` | Display the current user |
 | `Robo copy` | Copy directories using RoboCopy |
