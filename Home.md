@@ -4,20 +4,20 @@ Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tr
 
 ## Table of Contents
 
-- [Common Networking Commands](wiki/Networking)  
+[Common Networking Commands](wiki/Networking)  
   Explore essential networking commands you can use in *PC Commands*.  
   *(Also check out the [PC Windows Commands](wiki/Windows_Commands) for more tips)*
 
-- [Powershell Commands](wiki/0365_Powershell)  
+[Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
 
-- [Windows Servers](wiki/Windows Servers)  
+[Windows Servers](wiki/Windows_Servers)  
   Learn cool ways to tweak *Markdown Here* and configure Active Directory and Group Policy Objects (GPO).
 
-- [Firewall Troubleshooting](wiki/Firewalls)  
+[Firewall Troubleshooting](wiki/Firewalls)  
   Find fixes for common firewall issues, and learn how to report unsolved problems.
 
-- [DNS and Mailflow](wiki/Mailflow-and-DNS)  
+[DNS and Mailflow](wiki/Mailflow-and-DNS)  
   Explore DNS and mailflow setup tips, and get detailed information on troubleshooting.
 
 ## Helpful Tips
