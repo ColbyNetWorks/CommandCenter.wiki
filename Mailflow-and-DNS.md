@@ -1,0 +1,3 @@
+| **Command Name**         | **Purpose/Other**                                                                                             |
+|--------------------------|-------------------------------------------------------------------------------------------------------------|
+| [`Connect-ExchangeOnline`](#copy-connect-exchangeonline) | Install-Module ExchangeOnlineManagement <br> Connect-MicrosoftTeams <br> Hidden from Exchange <br> [Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false |
