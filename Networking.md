@@ -31,7 +31,6 @@ This document contains a list of commonly used IT commands along with their purp
 | `Get-Recipient` | Select DisplayName, RecipientType, EmailAddresses |
 | `dsregcmd.exe /debug /leave` | Leave Azure AD when local admin doesn’t work |
 | `Win + R msinfo32` | Open system information utility |
-| `Alpha, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu` | Phonetic alphabet |
 | `Change user /install` | Install an application via command |
 | `change user /execute` | Execute an application on RSH server |
 | `Chkdsk /f c` | Check disk for errors |
