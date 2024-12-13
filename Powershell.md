@@ -1,4 +1,4 @@
-###### 1. Export Shared Mailboxes Script</summary>
+# 1. Export Shared Mailboxes Script</summary>
 
   ```powershell
   # Connect to Exchange Online (if using Exchange Online)
