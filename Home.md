@@ -1,5 +1,3 @@
-# Welcome to Colby's Wiki
-
 Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tricks to help you with various IT tasks and troubleshoot common issues.
 
 ## Table of Contents
@@ -20,7 +18,7 @@ Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tr
 [DNS and Mailflow](wiki/Mailflow-and-DNS)  
   Explore DNS and mailflow setup tips, and get detailed information on troubleshooting.
 
-## Helpful Tips
+Helpful Tips
 Sometimes, *Markdown Here* works in unexpected places—sometimes perfectly, sometimes not. Explore the **[Email Templates Replies](wiki/Templates)** page for more info on using Powershell and Markdown in different environments.
 
 Need help with DNS and mail setups? Check the **[DNS/MAIL](wiki/Mailflow-and-DNS)** page for more insights.
