@@ -4,7 +4,8 @@ Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tr
 
 [Common Networking Commands](wiki/Networking)  
   Explore essential networking commands you can use in *PC Commands*.  
-  *(Also check out the [PC Windows Commands](wiki/Windows_Commands) for more tips)*
+  
+*(Also check out the [PC Windows Commands](wiki/Windows_Commands) for more tips)*
 
 [Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
@@ -19,7 +20,8 @@ Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tr
   Explore DNS and mailflow setup tips, and get detailed information on troubleshooting.
 
 Helpful Tips
-Sometimes, *Markdown Here* works in unexpected places—sometimes perfectly, sometimes not. Explore the **[Email Templates Replies](wiki/Templates)** page for more info on using Powershell and Markdown in different environments.
+Sometimes, *Markdown Here* works in unexpected places—sometimes perfectly, sometimes not. Explore the 
+**[Email Templates Replies](wiki/Templates)** page for more info on using Powershell and Markdown in different environments.
 
 Need help with DNS and mail setups? Check the **[DNS/MAIL](wiki/Mailflow-and-DNS)** page for more insights.
 
