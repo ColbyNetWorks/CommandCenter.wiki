@@ -1,5 +1,5 @@
 # Common IT Commands
-
+nltest /dclist:domain.com - Lists DNS's in use
 This document contains a list of commonly used IT commands along with their purposes.
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
