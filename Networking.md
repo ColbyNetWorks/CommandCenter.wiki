@@ -1,12 +1,12 @@
 # Common IT Commands
 <details>
-<summary>Common `nltest /dclist:domain.com` </summary>
-```powershell
-- **Purpose:** Lists DNS servers in use.
-```
----
+<summary>
+🔗 <a href="#details">`nltest /dclist:domain.com`</a>
+</summary>
 
-Include any other commands and explanations here in a similar format.
+```powershell
+# Purpose: Lists DNS servers in use
+nltest /dclist:domain.com
 
 </details>
 
