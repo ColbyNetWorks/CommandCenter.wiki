@@ -1,8 +1,7 @@
 
 ```powershell
 nltest /dsgetdc:yourdomain.com
-``` 
-# Test connectivity to Domain Controller
+```  Test connectivity to Domain Controller
 
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
