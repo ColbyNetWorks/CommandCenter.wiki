@@ -2,7 +2,8 @@ Test connectivity to Domain Controller
 ```powershell
 nltest /dsgetdc:yourdomain.com
 ```  
-| `Microsoft Deployment Toolkit (MDT)` | ```powershell
+| `Microsoft Deployment Toolkit (MDT)` | 
+```powershell
 nltest /dsgetdc:yourdomain.com
 ```  
  |
