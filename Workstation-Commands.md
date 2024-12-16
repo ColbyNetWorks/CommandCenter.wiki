@@ -2,11 +2,17 @@ Uninstall FortiClient
 ```powershell
 wmic product where "name like 'Forti%%wmic product where "name like 'Forti%%'" call uninstall /nointeractive'" call uninstall /nointeractive
 ```
+clean system image
+```powershell
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+Add Fax and Scan
+```powershell 
+dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
+```
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------
-| `DISM /Online /Cleanup-Image /RestoreHealth` | Clean up Windows image |
-| `dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0` | Add fax and scan capabilities to Windows |
 | `gpresult /user DOMAIN\username /h c:\Temp\rep.html` | Get Group Policy result for a user |
 | `pathping 192.168.104.42` | Ping path to an IP address |
 | `Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix` | Install Teams MSXI via PowerShell |
