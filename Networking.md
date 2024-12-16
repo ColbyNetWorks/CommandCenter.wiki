@@ -63,7 +63,7 @@ This document contains a list of commonly used IT commands along with their purp
 
 
 
-ARUBA Switch 
+## ARUBA Switch 
 snmp-server vrf default
 snmp-server trap-source interface vlan110 vrf default
 snmp-server community CommunityName1
@@ -71,3 +71,19 @@ snmpv3 user Username1 auth sha auth-pass ciphertext thiswillbethecypherpassword 
 snmp-server host 10.10.10.10 trap version v3 user Username1 
 snmpv3 context Viewname1  vrf default community CommunityName1
 snmpv3 user Username1 context Viewname1
+
+
+## CISCO:
+logging host 10.10.10.10
+!	
+logging host 10.10.10.11	
+!	
+ip access-list standard 10	
+10 permit 10.10.10.10	
+20 permit 10.10.10.11		
+	
+snmp-server view Username1 iso included	
+snmp-server group Groupname1 v3 priv read Viewname1 access 10	
+snmp-server user Username1 Groupname1 v3 auth sha NameAuth1 priv aes 128 PrivPass1	
+snmp-server host 10.10.10.10 version 3 priv Username1	
+snmp-server host 10.10.10.11 version 3 priv Username1
