@@ -1,6 +1,16 @@
 # Common IT Commands
-nltest /dclist:domain.com - Lists DNS's in use
-This document contains a list of commonly used IT commands along with their purposes.
+<details>
+<summary>Common IT Commands</summary>
+
+### Command: `nltest /dclist:domain.com`
+- **Purpose:** Lists DNS servers in use.
+
+---
+
+Include any other commands and explanations here in a similar format.
+
+</details>
+
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------|
