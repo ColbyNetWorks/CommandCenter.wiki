@@ -1,5 +1,10 @@
+<details>
+<summary>🔗 <b>nltest /dsgetdc:yourdomain.com</b></summary>
 
-[nltest /dclist:domain.com](https://github.com/ColbyNetWorks/CommandCenter/wiki/Networking/_edit#details)
+```powershell
+# Test connectivity to Domain Controller
+nltest /dsgetdc:yourdomain.com
+
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------|
