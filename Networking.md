@@ -3,7 +3,7 @@ Test connectivity to Domain Controller
 nltest /dsgetdc:yourdomain.com
 ```  
 
-Install-Module ExchangeOnlineManagement 
+Install-Module ExchangeOnlineManagement <br>
 Connect-MicrosoftTeams
 Hidden from Exchange
 Set-UnifiedGroup groupname -HiddenFromExchangeClientsEnabled:$false
