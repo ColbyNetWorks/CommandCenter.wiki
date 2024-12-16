@@ -1,21 +1,7 @@
-Test connectivity to Domain Controller
-```powershell
-nltest /dsgetdc:yourdomain.com
-```  
-
-Install-Module ExchangeOnlineManagement <br>
-Connect-MicrosoftTeams
-Hidden from Exchange
-Set-UnifiedGroup groupname -HiddenFromExchangeClientsEnabled:$false
-```powershell
-Connect-ExchangeOnline
-```
 
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------|
-| `Connect-MicrosoftTeams` | Connect to Microsoft Teams |
-| `Set-UnifiedGroup groupname -HiddenFromExchangeClientsEnabled:$false` | Unhide a Unified Group from Exchange Clients |
 | `Microsoft Deployment Toolkit (MDT)` | Download MDT |
 | `register-dnsclient` | Configures DNS client for dynamic updates |
 | `ipconfig /registerdns` | Refreshes DNS records |
