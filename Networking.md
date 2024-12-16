@@ -1,29 +1,5 @@
-# Common IT Commands
 
-<details>
-<summary>Click to expand the command table</summary>
-
-| Command | Purpose |
-|---------|---------|
-| 🔗 [`nltest /dclist:domain.com`](#details) | ```powershell
-# Purpose: Lists DNS servers in use
-nltest /dclist:domain.com
-``` |
-| 🔗 [`ipconfig /all`](#details) | ```powershell
-# Purpose: Displays all current TCP/IP network configuration values
-ipconfig /all
-``` |
-| 🔗 [`ping domain.com`](#details) | ```powershell
-# Purpose: Tests the reachability of a domain or IP address
-ping domain.com
-``` |
-
-</details>
-
-
-
-
-
+[nltest /dclist:domain.com](https://github.com/ColbyNetWorks/CommandCenter/wiki/Networking/_edit#details)
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------|
