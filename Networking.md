@@ -63,7 +63,7 @@ This document contains a list of commonly used IT commands along with their purp
 
 
 
-## ARUBA Switch 
+## Aruba Logging Config SMTP 
 snmp-server vrf default
 snmp-server trap-source interface vlan110 vrf default
 snmp-server community CommunityName1
@@ -73,7 +73,7 @@ snmpv3 context Viewname1  vrf default community CommunityName1
 snmpv3 user Username1 context Viewname1
 
 
-## CISCO:
+## Cisco logging Config SMTP
 logging host 10.10.10.10
 !	
 logging host 10.10.10.11	
