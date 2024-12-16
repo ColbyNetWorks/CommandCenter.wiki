@@ -80,6 +80,9 @@ snmpv3 user Username1 context Viewname1
 
 
 ## Cisco logging Config SMTP
+
+```powershell 
+
 logging host 10.10.10.10
 !	
 logging host 10.10.10.11	
@@ -93,3 +96,5 @@ snmp-server group Groupname1 v3 priv read Viewname1 access 10
 snmp-server user Username1 Groupname1 v3 auth sha NameAuth1 priv aes 128 PrivPass1	
 snmp-server host 10.10.10.10 version 3 priv Username1	
 snmp-server host 10.10.10.11 version 3 priv Username1
+
+```
