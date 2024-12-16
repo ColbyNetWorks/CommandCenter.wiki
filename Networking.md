@@ -2,11 +2,14 @@ Test connectivity to Domain Controller
 ```powershell
 nltest /dsgetdc:yourdomain.com
 ```  
-| `Microsoft Deployment Toolkit (MDT)` | 
+
+Install-Module ExchangeOnlineManagement 
+Connect-MicrosoftTeams
+Hidden from Exchange
+[Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
 ```powershell
-nltest /dsgetdc:yourdomain.com
-```  
- |
+Connect-ExchangeOnline
+```
 
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
