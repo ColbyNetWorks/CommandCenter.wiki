@@ -1,10 +1,7 @@
 <details>
-<summary>🔗 <b>nltest /dsgetdc:yourdomain.com</b></summary>
-
 ```powershell
-# Test connectivity to Domain Controller
 nltest /dsgetdc:yourdomain.com
-```
+``` # Test connectivity to Domain Controller
 </details> 
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
