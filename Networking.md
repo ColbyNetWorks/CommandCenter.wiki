@@ -7,7 +7,7 @@
 ```powershell
 # Purpose: Lists DNS servers in use
 nltest /dclist:domain.com
-
+``` 
 </details>
 
 
