@@ -7,6 +7,16 @@
 # Purpose: Lists DNS servers in use
 nltest /dclist:domain.com
 ``` |
+| 🔗 [`ipconfig /all`](#details) | ```powershell
+# Purpose: Displays all current TCP/IP network configuration values
+ipconfig /all
+``` |
+| 🔗 [`ping domain.com`](#details) | ```powershell
+# Purpose: Tests the reachability of a domain or IP address
+ping domain.com
+``` |
+
+
 
 </details>
 
