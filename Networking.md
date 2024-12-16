@@ -2,8 +2,6 @@
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------|
-| `Microsoft Deployment Toolkit (MDT)` | Download MDT |
-| `register-dnsclient` | Configures DNS client for dynamic updates |
 | `ipconfig /registerdns` | Refreshes DNS records |
 | `wmic product where "name like 'Forti%%'"` | Uninstalls Forti software (reboots PC) |
 | `ssh -i "c:\users\username\sh\productionec2instances.pem" `<br>` username@10.10.10.10 -p 404` | SSH to a Linux box |
