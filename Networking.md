@@ -1,6 +1,8 @@
 # Common IT Commands
+
 <details>
-<summary>
+<summary>Click to expand the command table</summary>
+
 | Command | Purpose |
 |---------|---------|
 | 🔗 [`nltest /dclist:domain.com`](#details) | ```powershell
@@ -16,9 +18,11 @@ ipconfig /all
 ping domain.com
 ``` |
 
-
-
 </details>
+
+
+
+
 
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
