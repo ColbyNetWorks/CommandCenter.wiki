@@ -1,13 +1,13 @@
 # Common IT Commands
 <details>
 <summary>
-🔗 <a href="#details">`nltest /dclist:domain.com`</a>
-</summary>
-
-```powershell
+| Command | Purpose |
+|---------|---------|
+| 🔗 [`nltest /dclist:domain.com`](#details) | ```powershell
 # Purpose: Lists DNS servers in use
 nltest /dclist:domain.com
-``` 
+``` |
+
 </details>
 
 
