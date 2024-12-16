@@ -10,11 +10,13 @@ Add Fax and Scan
 ```powershell 
 dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
 ```
+GPresult for a user
+```powershell
+gpresult /user DOMAIN\username /h c:\Temp\rep.html
+```
 
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------
-| `gpresult /user DOMAIN\username /h c:\Temp\rep.html` | Get Group Policy result for a user |
-| `pathping 192.168.104.42` | Ping path to an IP address |
 | `Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix` | Install Teams MSXI via PowerShell |
 | `nslookup somehost.sr.com 10.128.80.219` | Test DNS from a specific server |
 | `start-adsyncsynccycle -policytype delta` | Run a delta sync for AD synchronization |
