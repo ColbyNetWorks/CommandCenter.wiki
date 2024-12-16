@@ -6,7 +6,7 @@ nltest /dsgetdc:yourdomain.com
 Install-Module ExchangeOnlineManagement 
 Connect-MicrosoftTeams
 Hidden from Exchange
-[Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
+Set-UnifiedGroup groupname -HiddenFromExchangeClientsEnabled:$false
 ```powershell
 Connect-ExchangeOnline
 ```
