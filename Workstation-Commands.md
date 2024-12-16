@@ -14,11 +14,11 @@ GPresult for a user
 ```powershell
 gpresult /user DOMAIN\username /h c:\Temp\rep.html
 ```
-
+```powershell
+Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix
+```
 | **Command Name**        | **Purpose/Other**                                                                                       |
 |-------------------------|-------------------------------------------------------------------------------------------------------
-| `Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix` | Install Teams MSXI via PowerShell |
-| `nslookup somehost.sr.com 10.128.80.219` | Test DNS from a specific server |
 | `start-adsyncsynccycle -policytype delta` | Run a delta sync for AD synchronization |
 | `Start-ADSyncSyncCycle -PolicyType Initial` | Run an initial sync for AD synchronization |
 | `nltest /dsgetdc:yourdomain.com` | Test connectivity to the domain controller |
