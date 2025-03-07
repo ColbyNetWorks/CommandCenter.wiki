@@ -49,3 +49,6 @@ Feel free to explore the pages linked above, and happy browsing! If you have any
 | M          | Mike              | Z          | Zulu              |
 
 </details>
+
+Useful tools:
+```powershell Microsoft Deployment Toolkit (MDT) ```
