@@ -8,7 +8,9 @@ clean system image
 ```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
+```powershell
 Add Fax and Scan
+```
 ```powershell 
 dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
 ```
