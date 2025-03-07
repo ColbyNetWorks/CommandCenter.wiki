@@ -14,7 +14,9 @@ Add Fax and Scan
 ```powershell 
 dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
 ```
+```powershell
 GPresult for a user
+```
 ```powershell
 gpresult /user DOMAIN\username /h c:\Temp\rep.html
 ```
