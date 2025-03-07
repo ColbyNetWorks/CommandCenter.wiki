@@ -2,8 +2,6 @@ Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tr
 
 ## Table of Contents
 
-[Common Networking Commands](wiki/Networking)  
-  Explore essential networking commands you can use in *PC Commands*.  
   
 *(Also check out the [PC Windows Commands](wiki/Windows_Commands) for more tips)*
 
