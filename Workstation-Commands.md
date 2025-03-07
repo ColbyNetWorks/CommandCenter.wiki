@@ -2,7 +2,9 @@ Uninstall FortiClient
 ```powershell
 wmic product where "name like 'Forti%%wmic product where "name like 'Forti%%'" call uninstall /nointeractive'" call uninstall /nointeractive
 ```
+```powershell
 clean system image
+```
 ```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
