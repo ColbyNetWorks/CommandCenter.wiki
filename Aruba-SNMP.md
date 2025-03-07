@@ -1,4 +1,4 @@
-### Aruba Logging Config SMTP 
+Aruba Logging Config SMTP 
 
 ```powershell 
 
