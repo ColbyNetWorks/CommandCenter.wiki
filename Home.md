@@ -1,5 +1,3 @@
-Welcome to the *Colby's* wiki! This space contains useful commands, tips, and tricks to help you with various IT tasks and troubleshoot common issues.
-
 ## Table of Contents
 
   
