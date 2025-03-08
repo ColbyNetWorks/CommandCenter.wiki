@@ -20,7 +20,7 @@
 </details>
 ## Table of Contents
   
-*check out the [Workstation Commands](wiki/Workstation-Commands) *
+* check out the [Workstation Commands](wiki/Workstation-Commands) *
 
 [Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
