@@ -1,5 +1,5 @@
 <details>
-<summary>Phonetic Alphabet</summary>
+<summary>Phonetic Alphabet Drop down</summary>
 
 | **Letter** | **Phonetic Word** | **Letter** | **Phonetic Word** |
 |------------|-------------------|------------|-------------------|
@@ -18,6 +18,7 @@
 | M          | Mike              | Z          | Zulu              |
 
 </details>
+
 ## Table of Contents
   
 * check out the [Workstation Commands](wiki/Workstation-Commands) *
