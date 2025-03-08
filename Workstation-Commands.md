@@ -14,8 +14,9 @@ Hidden from Exchange
 ```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
+ssh linux
 ```powershell
-Add Fax and Scan
+ssh -i "c:\users\username\sh\Aec2instances.pem" username[@10.10.10.10](mailto:device42@10.128.1.108)-p 404
 ```
 ```powershell 
 dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
