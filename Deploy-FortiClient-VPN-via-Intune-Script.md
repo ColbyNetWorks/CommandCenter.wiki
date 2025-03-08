@@ -1,6 +1,6 @@
 VPN 
 
-###### [Return:](wiki)
+###### [Return:]()
 
 
 #### Powershell Script for workstations
