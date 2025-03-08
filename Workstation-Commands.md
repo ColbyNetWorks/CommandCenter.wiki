@@ -7,7 +7,8 @@ Connect-MicrosoftTeams
 Hidden from Exchange
 [Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
 ```
-PA ```powershell
+/// PA search 
+```powershell
 ( addr.src eq '24.84.20.206') and (receive_time geq '2025/02/28 08:00:00' and receive_time leq '2025/02/28 14:30:11')
 ```
 ```powershell
