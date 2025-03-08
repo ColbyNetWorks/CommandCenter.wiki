@@ -1,7 +1,26 @@
-## Table of Contents
+<details>
+<summary>Phonetic Alphabet</summary>
 
+| **Letter** | **Phonetic Word** | **Letter** | **Phonetic Word** |
+|------------|-------------------|------------|-------------------|
+| A          | Alpha             | N          | November          |
+| B          | Bravo             | O          | Oscar             |
+| C          | Charlie           | P          | Papa              |
+| D          | Delta             | Q          | Quebec            |
+| E          | Echo              | R          | Romeo             |
+| F          | Foxtrot           | S          | Sierra            |
+| G          | Golf              | T          | Tango             |
+| H          | Hotel             | U          | Uniform           |
+| I          | India             | V          | Victor            |
+| J          | Juliett           | W          | Whiskey           |
+| K          | Kilo              | X          | X-ray             |
+| L          | Lima              | Y          | Yankee            |
+| M          | Mike              | Z          | Zulu              |
+
+</details>
+## Table of Contents
   
-*(Also check out the [Workstation Commands](wiki/Workstation-Commands) for more tips)*
+*( check out the [Workstation Commands](wiki/Workstation-Commands))*
 
 [Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
@@ -25,26 +44,6 @@ Need help with DNS and mail setups? Check the **[DNS/MAIL](wiki/Mailflow-and-DNS
 
 Feel free to explore the pages linked above, and happy browsing! If you have any questions, check out the troubleshooting sections or get in touch.
 
-<details>
-<summary>Phonetic Alphabet</summary>
-
-| **Letter** | **Phonetic Word** | **Letter** | **Phonetic Word** |
-|------------|-------------------|------------|-------------------|
-| A          | Alpha             | N          | November          |
-| B          | Bravo             | O          | Oscar             |
-| C          | Charlie           | P          | Papa              |
-| D          | Delta             | Q          | Quebec            |
-| E          | Echo              | R          | Romeo             |
-| F          | Foxtrot           | S          | Sierra            |
-| G          | Golf              | T          | Tango             |
-| H          | Hotel             | U          | Uniform           |
-| I          | India             | V          | Victor            |
-| J          | Juliett           | W          | Whiskey           |
-| K          | Kilo              | X          | X-ray             |
-| L          | Lima              | Y          | Yankee            |
-| M          | Mike              | Z          | Zulu              |
-
-</details>
 
 Useful tools:
 ```powershell 
