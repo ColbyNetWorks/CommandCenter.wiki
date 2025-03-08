@@ -1,7 +1,7 @@
 ## Table of Contents
 
   
-*(Also check out the [PC Windows Commands](wiki/Windows_Commands) for more tips)*
+*(Also check out the [Workstation Commands](wiki/Workstation Commands) for more tips)*
 
 [Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
