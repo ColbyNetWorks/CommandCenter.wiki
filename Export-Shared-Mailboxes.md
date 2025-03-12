@@ -36,4 +36,8 @@
   Disconnect-ExchangeOnline -Confirm:$false
 
 ```
-# Export Shared Mailboxes Script</summary>
+# Hidden from Exchange Script</summary>
+
+```powershell
+[Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
+```
