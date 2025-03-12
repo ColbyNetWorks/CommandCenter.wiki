@@ -17,10 +17,7 @@ Install-Module ExchangeOnlineManagement
 ```powershell
 Connect-MicrosoftTeams
 ```
-Hidden from Exchange
-```powershell
-[Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
-```
+
 ```powershell
 net use G: "\domain.com\Data\" /persistent:yes
 ```
