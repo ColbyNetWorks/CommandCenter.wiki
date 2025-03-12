@@ -14,7 +14,7 @@
 | **WORK LOCATION*:                   |                         |
 | **POSITION*:                        |                         |
 |-------------------------------------|-------------------------|
-| **SECTION 2: COMPLETED BY SUPERVISOR | INFORMATION for IT**       |
+| **SECTION 2: COMPLETED BY SUPERVISOR | ACCESS INFORMATION**       |
 |-------------------------------------|-------------------------|
 | **SIMILAR USER:**                   |                         |
 | **NETWORK DRIVES:**                 |                         |
