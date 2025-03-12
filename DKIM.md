@@ -8,9 +8,9 @@ Selector1._domainkey.<yourdomain will autoappend to the end of the host>
 Selector2._domainkey.<yourdomain will autoappend to the end of the host>
 ```
 Value:
-```powershell
 Your domain that follows .onmicrosoft.com is referred to as the "initial domain" and is used in the value of the record
 If you are using office 365 your vlaue will looksimilar  to your domains mx record. 
+```powershell
 if mx= customdomain-com.mail.protection.outlook.com
 then = selector1-customdomain-com._domainkey.initialdomain.onmicrosoft.com
 
