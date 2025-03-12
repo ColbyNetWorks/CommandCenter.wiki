@@ -13,7 +13,6 @@
 | **BUSINESS CARD:**                  |                         |
 | **WORK LOCATION*:                   |                         |
 | **POSITION*:                        |                         |
-
 | **SECTION 2: COMPLETED BY SUPERVISOR | IT INFORMATION**       |
 |-------------------------------------|-------------------------|
 | **SIMILAR USER:**                   |                         |
