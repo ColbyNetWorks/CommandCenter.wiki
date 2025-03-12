@@ -12,6 +12,9 @@ Hidden from Exchange
 ( addr.src eq '24.84.20.206') and (receive_time geq '2025/02/28 08:00:00' and receive_time leq '2025/02/28 14:30:11')
 ```
 ```powershell
+Net localgroup Administrators /add "AzureAD\<users office 365 email address>"
+```
+```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
 ssh linux
@@ -51,9 +54,7 @@ manage-bde -protectors -delete C: -Type TPMAndPIN
 ```powershell
 manage-bde -protectors -add C: -TPM
 ```
-```powershell
-Net localgroup Administrators /add "AzureAD<users office 365 email address>"
-```
+
 ```powershell
 FG CLI: Config User Samk ///// show full
 ```
