@@ -21,7 +21,7 @@
 
 ## Table of Contents
   
-* check out the [Commands](wiki/*-Commands-*)  *
+* check out the [Commands](wiki/*-Commands-*)*
 
 [Powershell Commands](wiki/0365_Powershell)  
   Discover the power of Powershell commands and how to use them effectively.
