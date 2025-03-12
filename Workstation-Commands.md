@@ -21,6 +21,13 @@ Hidden from Exchange
 ```powershell
 [Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
 ```
+```powershell
+net use G: "\domain.com\Data\" /persistent:yes
+```
+Check what's shared
+```powershell
+Net share
+```
 test DNS server
 ```powershell
 nslookup somehost.sr.com 10.1.1.5
@@ -31,7 +38,10 @@ start-adsyncsynccycle -policytype delta
 ```powershell
 Start-ADSyncSyncCycle -PolicyType Initial
 ```
-
+make a symbolic link 
+```powershell
+mklink /H Link Target
+```
 Palo Alto search 
 ```powershell
 ( addr.src eq '24.84.20.206') and (receive_time geq '2025/02/28 08:00:00' and receive_time leq '2025/02/28 14:30:11')
@@ -42,10 +52,6 @@ Net localgroup Administrators /add "AzureAD\<users office 365 email address>"
 ssh to linux
 ```powershell
 ssh -i "c:\users\username\sh\Aec2instances.pem" username[@10.10.10.10](mailto:device42@10.128.1.108)-p 404
-```
-adds fax and scan
-```powershell 
-dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
 ```
 ```powershell
 GPresult for a user
@@ -71,9 +77,7 @@ bitlocker status
 ```powershell
 manage-bde -status
 ```
-```powershell
-manage-bde -protectors -delete C: -Type TPMAndPIN
-```
+
 ```powershell
 manage-bde -protectors -add C: -TPM
 ```
@@ -114,23 +118,12 @@ New-PSDrive -Name G -PSProvider FileSystem -Root "\\domain.local\G_data" -Persis
 net use G: /delete
 ```
 ```powershell
-net use G: "\domain.com\Data\" /persistent:yes
-```
-```powershell
 Remove-PSDrive -Name G -ErrorAction SilentlyContinue
 ```
 ```powershell
 New-PSDrive -Name G -PSProvider FileSystem -Root "\domain.local\data" -Persist
 ```
-```powershell
-Install-Module PSWindowsUpdate
-```
-```powershell
-Get-WindowsUpdates
-```
-```powershell
-Install-WindowsUpdates
-```
+
 ```powershell
 robocopy "C:\Users\username\Downloads" "C:\Users\username\dest" /MIR
 ```
@@ -153,28 +146,13 @@ javaws jviewer.jnlp
 ```powershell
 inetcpl.cpl
 ```
-Check whats shared
-```powershell
-Net share
-```
+
 Open port 135 on PC
 ```powershell
 New-Object System.Net.Sockets.TcpClient("10.16.23.78", 135)
 ```
 ```powershell
 Rename-Computer NAME
-```
-```powershell
-ipconfig /all
-```
-```powershell
-ipconfig /flushdns
-```
-```powershell
-ipconfig /renew
-```
-```powershell
-Tracert (IP/Host)
 ```
 Compare Files eg. "C:\Program Files (x86)\example1.doc" "C:\Program Files (x86)\example2.doc"
 ```powershell
@@ -203,10 +181,7 @@ show up interfaces
 ```powershell
 netsh interface show interface
 ```
-make a symbolic link 
-```powershell
-mklink /H Link Target
-```
+
 Get list of members in a group on AD
 ```powershell
 Get-ADGroupMember "Admin" | select name | Export-CSV "C:\Users\user\Desktop\1.csv" -NoTypeInformation
@@ -216,10 +191,37 @@ uninstall FortiClient - reboots machine
 ```powershell
 wmic product where "name like 'Forti%%wmic product where "name like 'Forti%%'" call uninstall /nointeractive'" call uninstall /nointeractive
 ```
-CMD PROMPT
+
+adds fax and scan
+```powershell 
+dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
+```
+
+Task Scheduler 
+```powershell
+Start a program: C:\Windows\System32\shutdown.exe Arguments: /r
+```
+
+UPDATES:
+(module allows you to manage Windows updates using PowerShell command)
+```powershell
+Install-Module PSWindowsUpdate
+```
+This command queries the system for any available updates 
+```powershell
+Get-WindowsUpdates
+```
+this command automatically installs the updates found by Get-WindowsUpdates
+```powershell
+Install-WindowsUpdates
+```
+
+
+Yellow
 ```powershell
 Color E
 ```
+Removes TPM and PIN protector from C drive 
 ```powershell
-Start a program: C:\Windows\System32\shutdown.exe Arguments: /r
+manage-bde -protectors -delete C: -Type TPMAndPIN
 ```
