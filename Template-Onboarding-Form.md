@@ -31,5 +31,4 @@
 | **CAMERAS:**              |                          |   |
 | **OTHER:**                |                          |   |
 | **NOTES:**                |                          |   |
-
 | **HIRING MANAGER*:        |                          |   |
