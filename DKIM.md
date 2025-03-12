@@ -23,13 +23,15 @@ Initial Domain: initialdomain.onmicrosoft.com
 Custom Domain: exampledomain.com
 
 Cname1:
+```powershell
 Host: selector1._domainkey.exampledomain.com
 Value: selector1-exampledomain-com._domainkey.initialdomain.onmicrosoft.com
-
+```
 Cname2:
+```powershell
 Host: selector2._domainkey.exampledomain.com
 Value: selector2-exampledomain-com._domainkey.initialdomain.onmicrosoft.com
-
+```
 
 
 2. Once the records have been created, go to Office 365 admin center, then Exchange console
