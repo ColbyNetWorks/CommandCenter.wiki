@@ -1,4 +1,4 @@
-[Return: home](Home)
+[Return:](Home)
 ```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
