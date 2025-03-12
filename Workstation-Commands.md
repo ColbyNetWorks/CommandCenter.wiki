@@ -1,37 +1,29 @@
 ```powershell
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+```powershell
+sfc /scannow
+```
+```powershell
+pathping 192.168.1.1
+````
+
+```powershell
 Connect-ExchangeOnline
 ```
 ```powershell
 Install-Module ExchangeOnlineManagement 
+```
+```powershell
 Connect-MicrosoftTeams
+```
 Hidden from Exchange
+```powershell
 [Set-UnifiedGroup](https://docs.microsoft.com/en-us/powershell/module/exchange/set-unifiedgroup?view=exchange-ps) groupname -HiddenFromExchangeClientsEnabled:$false
 ```
-/// PA search 
+test DNS server
 ```powershell
-( addr.src eq '24.84.20.206') and (receive_time geq '2025/02/28 08:00:00' and receive_time leq '2025/02/28 14:30:11')
-```
-```powershell
-Net localgroup Administrators /add "AzureAD\<users office 365 email address>"
-```
-```powershell
-DISM /Online /Cleanup-Image /RestoreHealth
-```
-ssh linux
-```powershell
-ssh -i "c:\users\username\sh\Aec2instances.pem" username[@10.10.10.10](mailto:device42@10.128.1.108)-p 404
-```
-```powershell 
-dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
-```
-```powershell
-GPresult for a user
-```
-```powershell
-gpresult /user DOMAIN\username /h c:\Temp\rep.html
-```
-```powershell
-Add-AppxPackage -Path C:\Users\Username\MSTeams-x64.msix
+nslookup somehost.sr.com 10.1.1.5
 ```
 ```powershell
 start-adsyncsynccycle -policytype delta
@@ -39,12 +31,43 @@ start-adsyncsynccycle -policytype delta
 ```powershell
 Start-ADSyncSyncCycle -PolicyType Initial
 ```
+
+Palo Alto search 
+```powershell
+( addr.src eq '24.84.20.206') and (receive_time geq '2025/02/28 08:00:00' and receive_time leq '2025/02/28 14:30:11')
+```
+```powershell
+Net localgroup Administrators /add "AzureAD\<users office 365 email address>"
+```
+ssh to linux
+```powershell
+ssh -i "c:\users\username\sh\Aec2instances.pem" username[@10.10.10.10](mailto:device42@10.128.1.108)-p 404
+```
+adds fax and scan
+```powershell 
+dism /Online /Add-Capability`<br>`/CapabilityName:Print.Fax.Scan~~~~0.0.1.0
+```
+```powershell
+GPresult for a user
+```
+gpresult from another workstation
+```powershell
+gpresult /user DOMAIN\username /h c:\Temp\rep.html
+```
+```powershell
+route print
+```
+```powershell
+Add-AppxPackage -Path C:\Users\Username\Downloads\MSTeams-x64.msix
+```
+Test connection to domain controller
 ```powershell
 nltest /dsgetdc:yourdomain.com
 ```
 ```powershell
 https://graph.microsoft.com/beta/deviceManagement/deviceManagementScripts/abd2-f36cd2762326
 ```
+bitlocker status
 ```powershell
 manage-bde -status
 ```
@@ -54,12 +77,22 @@ manage-bde -protectors -delete C: -Type TPMAndPIN
 ```powershell
 manage-bde -protectors -add C: -TPM
 ```
-
+```powershell
+Chkdsk /f c
+```
+```powershell
+printui /s /t2
+```
 ```powershell
 FG CLI: Config User Samk ///// show full
 ```
+get list of all aliases
 ```powershell
-Get-Recipient
+Get-Recipient | Select DisplayName, RecipientType, EmailAddresses | Export-Csv EmailAddresses.csv
+```
+Add RSAT: AD domain services 
+```powershell
+Add-WindowsCapability -Online -Name Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0
 ```
 ```powershell
 dsregcmd.exe /debug /leave
@@ -67,6 +100,7 @@ dsregcmd.exe /debug /leave
 ```powershell
 Win + R msinfo32
 ```
+RSH server
 ```powershell
 Change user /install
 ```
@@ -74,13 +108,7 @@ Change user /install
 change user /execute
 ```
 ```powershell
-Chkdsk /f c
-```
-```powershell
-route print
-```
-```powershell
-Net Use (see list)
+New-PSDrive -Name G -PSProvider FileSystem -Root "\\domain.local\G_data" -Persist
 ```
 ```powershell
 net use G: /delete
@@ -112,8 +140,9 @@ tasklist /svc
 ```powershell
 whoami
 ```
+Copy specific files to another path
 ```powershell
-Robo copy
+robocopy "D:\" "C:\ExportD" *.doc *.docx *.xls *.xlsx *.pdf *.ppt /s /log:C:\ExportD\logfile.txt
 ```
 ```powershell
 CTRL SHIFT L (list on excel) Filter
@@ -122,14 +151,13 @@ CTRL SHIFT L (list on excel) Filter
 javaws jviewer.jnlp
 ```
 ```powershell
-printui /s /t2
-```
-```powershell
 inetcpl.cpl
 ```
+Check whats shared
 ```powershell
 Net share
 ```
+Open port 135 on PC
 ```powershell
 New-Object System.Net.Sockets.TcpClient("10.16.23.78", 135)
 ```
@@ -148,6 +176,51 @@ ipconfig /renew
 ```powershell
 Tracert (IP/Host)
 ```
+Compare Files eg. "C:\Program Files (x86)\example1.doc" "C:\Program Files (x86)\example2.doc"
+```powershell
+fc /l
+```
+Direct command to trigger dns refresh 
+```powershell
+ipconfig /registerdns
+```
+DNS client configuration in windows to participate in DNS dynamic updates
+```powershell
+register-dnsclient
+```
+```powershell
+getmac
+```
+shutdown /s to see full options (r=reboot)
+```powershell
+shutdown /r
+```
+get Windows activation status
+```powershell
+slmgr /xpr
+```
+show up interfaces
+```powershell
+netsh interface show interface
+```
+make a symbolic link 
+```powershell
+mklink /H Link Target
+```
+Get list of members in a group on AD
+```powershell
+Get-ADGroupMember "Admin" | select name | Export-CSV "C:\Users\user\Desktop\1.csv" -NoTypeInformation
+```
+
+uninstall FortiClient - reboots machine
+```powershell
+wmic product where "name like 'Forti%%wmic product where "name like 'Forti%%'" call uninstall /nointeractive'" call uninstall /nointeractive
+```
+CMD PROMPT
+```powershell
+Color E
+```
+
 
 
 
