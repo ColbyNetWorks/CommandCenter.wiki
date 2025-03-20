@@ -15,7 +15,7 @@ option confirm off
 open sftp://root:password@192.168.1.200
 # Synchronize file
 synchronize remote -delete "D:\Data\Files" "/home/domain/user/public_html/pub/Files" 
-keepuptodate "D:\Data\Intranet Staff Files" "/home/domain/user/public_html/pub/Files" 
+keepuptodate "D:\Data\Files" "/home/domain/user/public_html/pub/Files" 
 Disconnect
 close
 Exit
