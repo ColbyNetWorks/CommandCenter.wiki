@@ -51,6 +51,10 @@ ssh to linux
 ```powershell
 ssh -i "c:\users\username\sh\Aec2instances.pem" username[@10.10.10.10](mailto:device42@10.128.1.108)-p 404
 ```
+check hybrid joined cmd
+```powershell
+dsregcmd /status
+```
 ```powershell
 GPresult for a user
 ```
