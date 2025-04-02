@@ -8,3 +8,7 @@ I hope this message finds you well. We are reaching out to request your approval
 
 Please confirm at your earliest convenience. Thank you.
 ```
+
+```powershell
+As cyber threats continue to grow in sophistication, organizations across industries face increasing challenges in securing their digital environments. To enhance our security posture, I would like to start leveraging AI-driven solutions like Microsoft Security Copilot.
+```
