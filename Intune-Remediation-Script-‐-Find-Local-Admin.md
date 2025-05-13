@@ -1,18 +1,23 @@
-### this is under Devices >> Scripts and Remediation >> Select Policy >> Monitor
-```powershell
-$admins = Get-LocalGroupMember -Group "Administrators" | ForEach-Object {
-    [PSCustomObject]@{
-        Name            = $_.Name
-        ObjectClass     = $_.ObjectClass
-        PrincipalSource = $_.PrincipalSource
-        SID             = $_.SID.Value
-        Type            = if ($_.Name -like "AzureAD\*") { "Azure AD User" } else { "Local or Other" }
+function Resolve-SID {
+    param (
+        [string]$sid
+    )
+    try {
+        $objSID = New-Object System.Security.Principal.SecurityIdentifier($sid)
+        $objUser = $objSID.Translate([System.Security.Principal.NTAccount])
+        return $objUser.Value
+    } catch {
+        return $sid
     }
 }
 
-$adminsOutput = $admins | ForEach-Object {
-    "$($_.Name) | $($_.ObjectClass) | $($_.PrincipalSource) | $($_.SID) | $($_.Type)"
+$admins = Get-LocalGroupMember -Group "Administrators" | ForEach-Object {
+    if ($_.Name -match "^S-\d+-\d+") {
+        Resolve-SID $_.SID.Value
+    } else {
+        $_.Name
+    }
 }
 
-Write-Output "Local Admins:`n$($adminsOutput -join "`n")"
-```
+$admins = $admins | Sort-Object -Unique
+Write-Output "Local Admins: $($admins -join ', ')"
