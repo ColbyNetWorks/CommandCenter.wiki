@@ -1,5 +1,5 @@
-ftp.domain.com
-username@domain.com
-password
-port 921
+* ftp.domain.com
+* username@domain.com
+* password
+* port 921
 
