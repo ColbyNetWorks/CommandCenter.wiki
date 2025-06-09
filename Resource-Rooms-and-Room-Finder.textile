@@ -7,3 +7,24 @@ New-DistributionGroup -Name "Conference Rooms" -RoomList
 ```powershell
 Add-DistributionGroupMember -Identity "Conference Rooms" -Member "Conference Room FOMO"
 ```
+
+
+
+
+
+***
+```powershell
+On email@domain.com changed:
+Set-Mailbox -Identity email@domain.com -Type Room
+Set-CalendarProcessing -Identity email@domain.com -AutomateProcessing AutoAccep
+```
+```powershell
+New-TransportRule -Name "Allow Invitations from ambipar.com" -FromAddressContainsWords "ambipar.com" -SentTo email@ridgelinecanada.com -SetHeaderName "X-Allow-External" -SetHeaderValue "true" -StopRuleProcessing $false (added exclude internal)
+```
+```powershell
+Set-CalendarProcessing -Identity email@ridgelinecanada.com `
+>> -ProcessExternalMeetingMessages $true
+```
+```powershell
+New-TransportRule -Name "Allow Invitations from extdomain.com" -FromAddressContainsWords "extdomain.com" -SentTo email@domain.com -SetHeaderName "X-Allow-External" -SetHeaderValue "true" -StopRuleProcessing $false (added exclude internal)
+``
