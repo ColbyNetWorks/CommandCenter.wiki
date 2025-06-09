@@ -13,6 +13,8 @@ Add-DistributionGroupMember -Identity "Conference Rooms" -Member "Conference Roo
 
 
 ***
+## calendar meeting invite
+
 ```powershell
 On email@domain.com changed:
 Set-Mailbox -Identity email@domain.com -Type Room
