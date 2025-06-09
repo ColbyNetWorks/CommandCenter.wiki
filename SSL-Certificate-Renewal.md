@@ -2,18 +2,18 @@ SSLCertificate Renewal
 
 1. Open IIS
 2. Create CRS 
-Common name: *.domain.com
-Organization: Contoso 
-Organizational Unit: IT
-City/Locality: Calgary
-Province: AB
-Country: CA
+* Common name: *.domain.com
+* Organization: Contoso 
+* Organizational Unit: IT
+* City/Locality: Calgary
+* Province: AB
+* Country: CA
 
-Export to Microsoft RSA 2048 bit length
+_Export to Microsoft RSA 2048 bit length_
 
-This creates a .txt file
+_This creates a .txt file_
 
-3. Sent to CA and they send back CRT
+3. Send to CA and they send back CRT
 4. Import Cert to IIS
 5. Bind Cert to HTTPS & update services with new PFX on Remote Connections in Server Manager
 5. Export .pfx from IIS (create a password)
