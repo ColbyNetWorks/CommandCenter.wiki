@@ -227,3 +227,7 @@ Removes TPM and PIN protector from C drive
 ```powershell
 manage-bde -protectors -delete C: -Type TPMAndPIN
 ```
+win license key
+```powershell
+(Get-WmiObject -query 'select * from SoftwareLicensingService').OA3xOriginalProductKey
+```
