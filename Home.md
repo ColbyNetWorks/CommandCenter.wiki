@@ -1,6 +1,6 @@
 [Command List](wiki/*-Commands-*)
 
-$${\color{lightgreen} [SC-300](wiki/SC-300) }$$
+$${\color{lightgreen} git }$$
 
 [SC-300](wiki/SC-300)
  
