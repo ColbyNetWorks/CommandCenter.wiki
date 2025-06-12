@@ -25,6 +25,11 @@
 
 [SC-300](wiki/SC-300)
  
+Test:
+| **1** | **2** | **3** | **4** |
+|------------|-------------------|------------|-------------------|
+| [Commands](wiki/*-Commands-*)     | [Commands](wiki/*-Commands-*)  | [Commands](wiki/*-Commands-*)   | [Commands](wiki/*-Commands-*)  |
+
 ---
 
 Useful tools:
