@@ -13,8 +13,8 @@ Useful tools:
 Microsoft Deployment Toolkit (MDT) 
 ```
 
-
-<summary>Phonetic Alphabet Drop down</summary>
+<details>
+<summary>Phonetic Alphabet</summary>
 
 | **Letter** | **Phonetic Word** | **Letter** | **Phonetic Word** |
 |------------|-------------------|------------|-------------------|
