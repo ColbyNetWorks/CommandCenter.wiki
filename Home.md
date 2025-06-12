@@ -4,7 +4,7 @@
 
 | **[Commands](wiki/*-Commands-*)** | **[FortiClient VPN Intune Script](wiki/Deploy-FortiClient-VPN-via-Intune-Script)** | **[Email Templates](wiki/Email-Templates)** | **[FortiClient VPN Intune Script](wiki/Deploy-FortiClient-VPN-via-Intune-Script)** |
 |------------|-------------------|------------|-------------------|
-| [link0365toADuser](wiki/Link-a-0365-mailbox-to-onperm-AD*)     | [b](wiki/*-Commands-*)    | [c](wiki/*-Commands-*)   | [d](wiki/*-Commands-*)  |
+| [link0365toADuser](wiki/Link-a-0365-mailbox-to-onperm-AD*)     | [Resource and room Finder](wiki/Resource-Rooms-and-Room-Finder)    | [c](wiki/*-Commands-*)   | [d](wiki/*-Commands-*)  |
 | [e](wiki/*-Commands-*)     | [f](wiki/*-Commands-*)    | [g](wiki/*-Commands-*)   | [h](wiki/*-Commands-*)  |
 ---
 
