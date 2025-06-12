@@ -9,3 +9,5 @@ Entra ID P1		 $7.75
 Microsoft Defender		 $2.59 		
 
 Microsoft Business Premium 	 $28.51 
+
+Teams Phone with Calling Plan (country zone 1 - US) - $23.13
