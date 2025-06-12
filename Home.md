@@ -3,10 +3,10 @@
 [SC-300](wiki/SC-300)
  
 
-| **[Commands](wiki/*-Commands-*)** | **2** | **3** | **4** |
+| **[Commands](wiki/*-Commands-*)** | **[FortiClient VPN Intune Script](wiki/Deploy-FortiClient-VPN-via-Intune-Script** | **[Email Templates](wiki/Email-Templates)** | **unused** |
 |------------|-------------------|------------|-------------------|
-| [Commands](wiki/*-Commands-*)     | [vpnintunescript](wiki/Deploy-FortiClient-VPN-via-Intune-Script)  | [Email Templates](wiki/Email-Templates)   | [Commands](wiki/*-Commands-*)  |
-
+| [.](wiki/*-Commands-*)     | [.](wiki/*-Commands-*)    | [.](wiki/*-Commands-*)   | [.](wiki/*-Commands-*)  |
+| [.](wiki/*-Commands-*)     | [.](wiki/*-Commands-*)    | [.](wiki/*-Commands-*)   | [.](wiki/*-Commands-*)  |
 ---
 
 Useful tools:
