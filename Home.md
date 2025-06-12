@@ -1,3 +1,19 @@
+### Portal
+[Command List](wiki/*-Commands-*)
+[SC-300](wiki/SC-300)
+ 
+Test:
+| **1** | **2** | **3** | **4** |
+|------------|-------------------|------------|-------------------|
+| [Commands](wiki/*-Commands-*)     | [vpnintunescript](wiki/Deploy-FortiClient-VPN-via-Intune-Script)  | [Email Templates](wiki/Email-Templates)   | [Commands](wiki/*-Commands-*)  |
+
+---
+
+Useful tools:
+```powershell 
+Microsoft Deployment Toolkit (MDT) 
+```
+
 <details>
 <summary>Phonetic Alphabet Drop down</summary>
 
@@ -18,20 +34,3 @@
 | M          | Mike              | Z          | Zulu              |
 
 </details>
-
-## Portal
-  
-[Command List](wiki/*-Commands-*)
-[SC-300](wiki/SC-300)
- 
-Test:
-| **1** | **2** | **3** | **4** |
-|------------|-------------------|------------|-------------------|
-| [Commands](wiki/*-Commands-*)     | [vpnintunescript](wiki/Deploy-FortiClient-VPN-via-Intune-Script)  | [Email Templates](wiki/Email-Templates)   | [Commands](wiki/*-Commands-*)  |
-
----
-
-Useful tools:
-```powershell 
-Microsoft Deployment Toolkit (MDT) 
-```
