@@ -23,7 +23,7 @@
   
 * check out the [Commands](wiki/*-Commands-*)
 
-[SC-300(wiki/SC-300)  
+[SC-300](wiki/SC-300)
  
 ---
 
