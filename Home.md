@@ -1,12 +1,11 @@
-### Portal
 [Command List](wiki/*-Commands-*)
 [SC-300](wiki/SC-300)
  
 
 | **[Commands](wiki/*-Commands-*)** | **[FortiClient VPN Intune Script](wiki/Deploy-FortiClient-VPN-via-Intune-Script)** | **[Email Templates](wiki/Email-Templates)** | **unused** |
 |------------|-------------------|------------|-------------------|
-| [.](wiki/*-Commands-*)     | [.](wiki/*-Commands-*)    | [.](wiki/*-Commands-*)   | [.](wiki/*-Commands-*)  |
-| [.](wiki/*-Commands-*)     | [.](wiki/*-Commands-*)    | [.](wiki/*-Commands-*)   | [.](wiki/*-Commands-*)  |
+| [a](wiki/*-Commands-*)     | [b](wiki/*-Commands-*)    | [c](wiki/*-Commands-*)   | [d](wiki/*-Commands-*)  |
+| [e](wiki/*-Commands-*)     | [f](wiki/*-Commands-*)    | [g](wiki/*-Commands-*)   | [h](wiki/*-Commands-*)  |
 ---
 
 Useful tools:
@@ -14,7 +13,7 @@ Useful tools:
 Microsoft Deployment Toolkit (MDT) 
 ```
 
-<details>
+
 <summary>Phonetic Alphabet Drop down</summary>
 
 | **Letter** | **Phonetic Word** | **Letter** | **Phonetic Word** |
