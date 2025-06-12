@@ -1,7 +1,6 @@
-[Command List](wiki/*-Commands-*)
+[*-Commands-*](wiki/*-Commands-*)
+[Identity Access Administrator Administrator Associate SC-300](wiki/SC-300)
 
-[SC-300](wiki/SC-300)
-`[SC-300](wiki/SC-300)`
 
 
 
