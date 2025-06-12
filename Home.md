@@ -28,7 +28,7 @@
 Test:
 | **1** | **2** | **3** | **4** |
 |------------|-------------------|------------|-------------------|
-| [Commands](wiki/*-Commands-*)     | [vpn](wiki/*Deploy-FortiClient-VPN-via-Intune-Script*)  | [Commands](wiki/*-Commands-*)   | [Commands](wiki/*-Commands-*)  |
+| [Commands](wiki/*-Commands-*)     | [vpnintunescript](wiki/Deploy-FortiClient-VPN-via-Intune-Script)  | [Commands](wiki/*-Commands-*)   | [Commands](wiki/*-Commands-*)  |
 
 ---
 
