@@ -1,7 +1,7 @@
 [Command List](wiki/*-Commands-*)
 
 [SC-300](wiki/SC-300)
-`#90EE90` [SC-300](wiki/SC-300)
+`[SC-300](wiki/SC-300)`
 
 
 
