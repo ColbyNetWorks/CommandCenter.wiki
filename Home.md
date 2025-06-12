@@ -21,8 +21,7 @@
 
 ## Portal
   
-* check out the [Commands](wiki/*-Commands-*)
-
+[Command List](wiki/*-Commands-*)
 [SC-300](wiki/SC-300)
  
 Test:
