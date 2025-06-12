@@ -1,11 +1,8 @@
 [Command List](wiki/*-Commands-*)
 
-$${\color{lightgreen} git }$$
-
 [SC-300](wiki/SC-300)
+`#90EE90` [SC-300](wiki/SC-300)
 
-[SC-300](wiki/SC-300){style="color:lightgreen"}
- $${\color{lightgreen} [SC-300](wiki/SC-300) }$$
 
 
 ***
