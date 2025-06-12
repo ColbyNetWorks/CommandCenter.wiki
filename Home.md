@@ -1,5 +1,5 @@
 [Command List](wiki/*-Commands-*)
- style="color:green;"
+{\color{lightgreen}Github}$$
 [SC-300](wiki/SC-300)
  
 
