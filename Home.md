@@ -1,9 +1,17 @@
-[*-Commands-*](wiki/*-Commands-*)
+[*Commands*](wiki/*-Commands-*)
 
-[Identity Access Administrator Administrator Associate SC-300](wiki/SC-300)
+[SC-300](wiki/SC-300) Identity Access Administrator Administrator Associate 
+
+
+
 
 
 ***
+
+
+
+
+
 
 
 | **[Commands](wiki/*-Commands-*)** | **[Scripts](wiki/Scripts)** | **[Email Templates](wiki/Email-Templates)** | **[FortiClient VPN Intune Script](wiki/Deploy-FortiClient-VPN-via-Intune-Script)** |
