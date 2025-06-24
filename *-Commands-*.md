@@ -232,3 +232,7 @@ win license key
 ```powershell
 (Get-WmiObject -query 'select * from SoftwareLicensingService').OA3xOriginalProductKey
 ```
+hide from exchange list Global Access List 
+```powershell
+msExchHideFromAddressLists
+```
