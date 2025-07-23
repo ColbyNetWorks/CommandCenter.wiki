@@ -236,3 +236,8 @@ hide from exchange list Global Access List
 ```powershell
 msExchHideFromAddressLists
 ```
+
+Shutdown computer after 5 minutes
+```powershelll
+shutdown /s /f /t 300
+```
