@@ -16,3 +16,17 @@ $report | Export-Csv -Path $reportPath -NoTypeInformation -Encoding UTF8
  
 Write-Output "Report generated at $reportPath"
 ```
+\
+
+
+
+Option 2 (used 2025-07-24)
+```powershell
+$DaysInactive = 400
+$Time = (Get-Date).AddDays(-$DaysInactive)
+
+Get-ADUser -Filter {Enabled -eq $true -and LastLogonDate -lt $Time} `
+  -Properties LastLogonDate |
+  Select-Object Name, SamAccountName, LastLogonDate |
+  Export-Csv -Path "C:\Reports\InactiveADUsers.csv" -NoTypeInformation
+```
