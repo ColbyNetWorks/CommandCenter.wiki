@@ -20,7 +20,7 @@ Write-Output "Report generated at $reportPath"
 
 
 
-Option 2 (used 2025-07-24)
+Option 2 (used 2025-07-24) find users without logins
 ```powershell
 $DaysInactive = 400
 $Time = (Get-Date).AddDays(-$DaysInactive)
