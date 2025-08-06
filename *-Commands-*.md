@@ -241,3 +241,11 @@ Shutdown computer after 5 minutes
 ```powershelll
 shutdown /s /f /t 300
 ```
+
+```powershell
+Turn on or off auto reply to external only:
+Turn on:
+Set-MailboxAutoReplyConfiguration -Identity "User@example.com" -AutoReplyState Enabled -ExternalMessage "Thank you for your email. I am currently out of the office and will respond to your message upon my return." -InternalMessage "" -ExternalAudience All
+Turn off:
+Set-MailboxAutoReplyConfiguration -Identity "User@example.com" -AutoReplyState Disabled -InternalMessage "" -ExternalMessage ""
+```
