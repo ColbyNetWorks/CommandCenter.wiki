@@ -25,6 +25,11 @@ Useful tools:
 Microsoft Deployment Toolkit (MDT) 
 ```
 
+Change MFA User level
+```powershell
+https://myprofile.microsoft.com/
+```
+
 <details>
 <summary>Phonetic Alphabet</summary>
 
