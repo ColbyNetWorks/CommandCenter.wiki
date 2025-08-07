@@ -269,3 +269,10 @@ Unlock ad account
 ```powershell
 Unlock-ADAccount -Identity "username"
 ```
+
+Export list of AD users that are active:
+```powershell
+Get-ADUser -Filter {Enabled -eq $true} -Properties DisplayName,SamAccountName,UserPrincipalName,EmailAddress |
+Select-Object DisplayName,SamAccountName,UserPrincipalName,EmailAddress |
+Export-Csv -Path "C:\ActiveUsers.csv" -NoTypeInformation
+```
