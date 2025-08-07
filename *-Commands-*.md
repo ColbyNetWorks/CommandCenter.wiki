@@ -265,4 +265,7 @@ Get-WinEvent -FilterHashtable @{
     }
 } | Where-Object { $_.TargetAccount -like "*sdi-admin*" } | Sort-Object TimeCreated -Descending
 ```
-
+Unlock ad account
+```powershell
+Unlock-ADAccount -Identity "username"
+```
