@@ -249,3 +249,20 @@ Set-MailboxAutoReplyConfiguration -Identity "User@example.com" -AutoReplyState E
 Turn off:
 Set-MailboxAutoReplyConfiguration -Identity "User@example.com" -AutoReplyState Disabled -InternalMessage "" -ExternalMessage ""
 ```
+
+Check what computer locked ad account
+```powershell
+Get-WinEvent -FilterHashtable @{
+    LogName = 'Security';
+    Id = 4740;
+    StartTime = (Get-Date).AddDays(-1)
+} | ForEach-Object {
+    $event = [xml]$_.ToXml()
+    [PSCustomObject]@{
+        TimeCreated = $_.TimeCreated
+        TargetAccount = $event.Event.EventData.Data[0].'#text'
+        CallerComputerName = $event.Event.EventData.Data[1].'#text'
+    }
+} | Where-Object { $_.TargetAccount -like "*sdi-admin*" } | Sort-Object TimeCreated -Descending
+```
+
