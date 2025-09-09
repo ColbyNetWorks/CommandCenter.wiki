@@ -1,3 +1,4 @@
+```powershell
 Connect-MgGraph -Scopes "Application.Read.All","Directory.Read.All"
 
 # Get all enterprise applications (service principals)
@@ -36,3 +37,4 @@ $CsvPath = "C:\Temp\EnterpriseAppAssignments1.csv"
 $Report | Export-Csv -Path $CsvPath -NoTypeInformation
 
 Write-Output "Export complete: $CsvPath"
+```
