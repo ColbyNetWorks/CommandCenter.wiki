@@ -1,3 +1,4 @@
+```powershell
 function Resolve-SID {
     param (
         [string]$sid
@@ -21,3 +22,4 @@ $admins = Get-LocalGroupMember -Group "Administrators" | ForEach-Object {
 
 $admins = $admins | Sort-Object -Unique
 Write-Output "Local Admins: $($admins -join ', ')"
+```
