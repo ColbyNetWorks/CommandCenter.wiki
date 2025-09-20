@@ -276,3 +276,11 @@ Get-ADUser -Filter {Enabled -eq $true} -Properties DisplayName,SamAccountName,Us
 Select-Object DisplayName,SamAccountName,UserPrincipalName,EmailAddress |
 Export-Csv -Path "C:\ActiveUsers.csv" -NoTypeInformation
 ```
+
+REMOTE DESKTOP AZUREAD RDP
+```powershell
+username:s:.\AzureAD\example@test.com
+enablecredsspsupport:i:0
+authentication level:i:2
+enablerdsaadauth:i:1
+```
