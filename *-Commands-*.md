@@ -284,3 +284,11 @@ enablecredsspsupport:i:0
 authentication level:i:2
 enablerdsaadauth:i:1
 ```
+
+
+Create local admin Powerhshell (will prompt to enter password)
+```powershell
+$Password = Read-Host "Enter password for LOCALADMIN" -AsSecureString
+New-LocalUser -Name "LOCALADMIN" -Password $Password -FullName "Local Administrator" -Description "Local admin account"
+Add-LocalGroupMember -Group "Administrators" -Member "LOCALADMIN"
+```
