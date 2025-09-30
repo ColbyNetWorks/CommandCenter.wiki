@@ -34,7 +34,7 @@ openssl req -newkey rsa:2048 -keyout c:\temp\ssl2025-2026.key -out "C:\Users\use
 
 ```
 
-Config file filename.config
+Config file filename.conf
 ```powershell
 [ req ]
 default_md = sha256
