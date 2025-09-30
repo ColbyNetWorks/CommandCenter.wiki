@@ -22,3 +22,37 @@ _This creates a .txt file_
 7. Move .pem, .key, crt. to Files on linux and update files mentioned (/etc/httpsd/config.d/ssl.conf & vhost)
 8. Restart web service systemctl restart httpd
 9. Install Certs on Canspace and add private key (CRT value/Key value)
+
+
+
+
+---- USING OPEN SSL
+
+Create Create key & CSR command:
+```powershell
+openssl req -newkey rsa:2048 -keyout c:\temp\ssl2025-2026.key -out "C:\Users\username\OneDrive\Domain\SSL\csr.txt" -config "C:\Users\username\OneDrive\Domain\SSL\Openssl_config_use config.conf" -nodes
+
+```
+
+Config file filename.config
+```powershell
+[ req ]
+default_md = sha256
+prompt = no
+req_extensions = req_ext
+distinguished_name = req_distinguished_name
+[ req_distinguished_name ]
+commonName = *.domain.ca
+organizationName = Company Name
+countryName = CA
+stateOrProvinceName = Alberta
+localityName = Calgary
+[ req_ext ]
+keyUsage=critical,digitalSignature,keyEncipherment
+extendedKeyUsage=serverAuth,clientAuth
+basicConstraints=critical,CA:false
+subjectAltName = @alt_names
+[ alt_names ]
+DNS.0 = *.domain.ca
+DNS.1 = domain.ca
+```
