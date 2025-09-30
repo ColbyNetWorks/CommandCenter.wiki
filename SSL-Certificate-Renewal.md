@@ -30,11 +30,11 @@ _This creates a .txt file_
 
 Create Create key & CSR command:
 ```powershell
-openssl req -newkey rsa:2048 -keyout c:\temp\ssl2025-2026.key -out "C:\Users\username\OneDrive\Domain\SSL\csr.txt" -config "C:\Users\username\OneDrive\Domain\SSL\Openssl_config_use config.conf" -nodes
+openssl req -newkey rsa:2048 -keyout "C:\Users\colby\OneDrive\SSL\domain2025\domain2025.key" -out "C:\Users\colby\OneDrive\SSL\doman2025\2025csr.txt" -config "C:\Users\colby\OneDrive\SSL\domain2025\domaininfo.conf" -nodes
 
 ```
 
-Config file filename.conf
+Config file domaininfo.conf
 ```powershell
 [ req ]
 default_md = sha256
