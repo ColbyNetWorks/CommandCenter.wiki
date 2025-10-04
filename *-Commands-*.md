@@ -292,3 +292,17 @@ $Password = Read-Host "Enter password for LOCALADMIN" -AsSecureString
 New-LocalUser -Name "LOCALADMIN" -Password $Password -FullName "Local Administrator" -Description "Local admin account"
 Add-LocalGroupMember -Group "Administrators" -Member "LOCALADMIN"
 ```
+
+repair trust relationship with DC
+```powershell
+
+Reset-ComputerMachinePassword -Server domainherverhostname -Credential domain.local\Administrator
+
+This will reset the computer password and sync it with the Active Directory server. Next, we will need to test if the Trust Relationship is restored, to do this we can use the Test-ComputerSecureChannel cmdlet.
+
+Test-ComputerSecureChannel
+If the cmdlet returns False, then we can repair it using the following command. Again you will be prompted to enter the domain administrator password
+
+Test-ComputerSecureChannel -Repair -Credential domain.local\Administrator
+
+```
