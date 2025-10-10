@@ -306,3 +306,9 @@ If the cmdlet returns False, then we can repair it using the following command. 
 Test-ComputerSecureChannel -Repair -Credential domain.local\Administrator
 
 ```
+
+Local Admin - Windows 11 home 
+```powershell
+this: At the OOBE screen where it asks for an MS account, press Shift + F10 to open a Command Prompt.
+Type OOBE\BYPASSNRO and press Enter. The system will reboot and restart OOBE with an option to create an offline/local accoun
+```
