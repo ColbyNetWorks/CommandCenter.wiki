@@ -56,3 +56,9 @@ subjectAltName = @alt_names
 DNS.0 = *.domain.ca
 DNS.1 = domain.ca
 ```
+
+
+to create a pfx from key
+```powershell
+openssl pkcs12 -export -out newpfx.pfx -inkey originalkey2025.key -in sentsslfromvendor.crt 
+```
