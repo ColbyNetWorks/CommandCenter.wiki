@@ -1,5 +1,7 @@
 [Return: root](Home)
-
+```powershell 
+run > shell:startup
+```
 ```powershell
 DISM /Online /Cleanup-Image /RestoreHealth
 ```
