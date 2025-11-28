@@ -314,3 +314,26 @@ Local Admin - Windows 11 home
 this: At the OOBE screen where it asks for an MS account, press Shift + F10 to open a Command Prompt.
 Type OOBE\BYPASSNRO and press Enter. The system will reboot and restart OOBE with an option to create an offline/local accoun
 ```
+
+Ping Log 5 days
+```powershell
+$Target = "8.8.8.8"
+$LogFile = "C:\temp\pinglog.txt"
+$EndTime = (Get-Date).AddDays(5)
+
+while ((Get-Date) -lt $EndTime) {
+    $Result = Test-Connection $Target -Count 1 -ErrorAction SilentlyContinue
+    $TimeStamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+
+    if ($Result) {
+        "$TimeStamp - Reply from $($Result.Address): time=$($Result.ResponseTime)ms" |
+            Out-File $LogFile -Append
+    } else {
+        "$TimeStamp - Request timed out" | Out-File $LogFile -Append
+    }
+
+    Start-Sleep -Seconds 5   # wait 5 seconds before next ping
+}
+
+
+```
