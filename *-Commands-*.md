@@ -337,3 +337,8 @@ while ((Get-Date) -lt $EndTime) {
 
 
 ```
+
+Device manager 
+```powershell
+devmgmt.msc
+```
