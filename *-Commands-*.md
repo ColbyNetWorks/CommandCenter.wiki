@@ -342,7 +342,8 @@ Device manager
 ```powershell
 devmgmt.msc
 ```
-update powershell
+update powershell (to start powershell 7.0 type: pwsh)
+
 ```powershell
 winget install --id Microsoft.PowerShell --source winget
 ```
