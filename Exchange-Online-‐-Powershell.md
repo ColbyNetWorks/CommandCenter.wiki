@@ -76,3 +76,73 @@ $result | Sort-Object SharedMailbox, PermissionType, GrantedTo | Export-Csv -NoT
 Write-Host "Export complete: $outFile" -ForegroundColor Green
 
 ```
+
+All Shared mailboxes a single user has
+```powershell
+
+# Connect to Exchange Online
+Import-Module ExchangeOnlineManagement
+Connect-ExchangeOnline
+
+# Define the user
+$user = "twalia@abcouncil.ab.ca"
+
+# Output file
+$timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
+$outFile = "C:\Temp\Mailboxes_$($user)_Access_$timestamp.csv"
+
+# Initialize array
+$result = @()
+
+# Get all mailboxes (UserMailbox, SharedMailbox, etc.)
+$mailboxes = Get-EXOMailbox -ResultSize Unlimited -Properties DisplayName,PrimarySmtpAddress,GrantSendOnBehalfTo
+
+foreach ($mbx in $mailboxes) {
+    $mbxId   = $mbx.PrimarySmtpAddress
+    $mbxName = $mbx.DisplayName
+
+    # Check FullAccess
+    $fullAccess = Get-EXOMailboxPermission -Identity $mbxId -ResultSize Unlimited |
+        Where-Object { $_.User -eq $user -and -not $_.IsInherited }
+
+    foreach ($perm in $fullAccess) {
+        $result += [pscustomobject]@{
+            MailboxName      = $mbxName
+            MailboxSMTP      = $mbxId
+            PermissionType   = 'FullAccess'
+            AccessRights     = ($perm.AccessRights -join ';')
+        }
+    }
+
+    # Check SendAs
+    $sendAs = Get-RecipientPermission -Identity $mbxId -ResultSize Unlimited -ErrorAction SilentlyContinue |
+        Where-Object { $_.Trustee -eq $user -and $_.AccessRights -contains 'SendAs' }
+
+    foreach ($sa in $sendAs) {
+        $result += [pscustomobject]@{
+            MailboxName      = $mbxName
+            MailboxSMTP      = $mbxId
+            PermissionType   = 'SendAs'
+            AccessRights     = ($sa.AccessRights -join ';')
+        }
+    }
+
+    # Check SendOnBehalf
+    if ($mbx.GrantSendOnBehalfTo -contains $user) {
+        $result += [pscustomobject]@{
+            MailboxName      = $mbxName
+            MailboxSMTP      = $mbxId
+            PermissionType   = 'SendOnBehalf'
+            AccessRights     = 'SendOnBehalf'
+        }
+    }
+}
+
+# Export to CSV
+$result | Sort-Object MailboxName, PermissionType | Export-Csv -NoTypeInformation -Encoding UTF8 -Path $outFile
+
+Write-Host "Export complete: $outFile" -ForegroundColor Green
+
+# Disconnect
+Disconnect-ExchangeOnline -Confirm:$false
+```
