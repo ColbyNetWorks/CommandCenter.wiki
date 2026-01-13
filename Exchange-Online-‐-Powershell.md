@@ -85,7 +85,7 @@ Import-Module ExchangeOnlineManagement
 Connect-ExchangeOnline
 
 # Define the user
-$user = "twalia@abcouncil.ab.ca"
+$user = "EMAIL@domain.com"
 
 # Output file
 $timestamp = Get-Date -Format "yyyyMMdd-HHmmss"
