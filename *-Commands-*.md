@@ -342,3 +342,7 @@ Device manager
 ```powershell
 devmgmt.msc
 ```
+update powershell
+```powershell
+winget install --id Microsoft.PowerShell --source winget
+```
