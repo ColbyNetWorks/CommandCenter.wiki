@@ -83,6 +83,8 @@ if ($result.Count -eq 0) {
 
 
 Teams / Sharepoint permissions per user
+
+may need to install module: Install-Module MicrosoftTeams -Scope CurrentUser
 ```powershell
 
 # =========================
