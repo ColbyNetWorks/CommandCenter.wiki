@@ -353,3 +353,12 @@ Disable Network Level Authentication for RDP
 Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" -Name UserAuthentication -Value 0
 Restart-Service TermService -Force
 ```
+
+Power shell install location
+```powershell
+Start-Process -FilePath "*Installer.exe" -ArgumentList @(
+    "/quiet",
+    "/norestart",
+    "/log", "C:\*Installer.txt"
+) -Wait
+```
