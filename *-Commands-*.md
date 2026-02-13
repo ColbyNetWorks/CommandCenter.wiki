@@ -9,6 +9,9 @@ DISM /Online /Cleanup-Image /RestoreHealth
 sfc /scannow
 ```
 ```powershell
+wmic diskdrive get status
+```
+```powershell
 pathping 192.168.1.1
 ````
 
