@@ -365,3 +365,10 @@ Start-Process -FilePath "*Installer.exe" -ArgumentList @(
     "/log", "C:\*Installer.txt"
 ) -Wait
 ```
+
+Format USB
+```powershell
+Diskpart 
+Select Disk #
+Clean
+```
