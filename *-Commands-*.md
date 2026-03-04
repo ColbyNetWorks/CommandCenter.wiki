@@ -268,7 +268,7 @@ Get-WinEvent -FilterHashtable @{
         TargetAccount = $event.Event.EventData.Data[0].'#text'
         CallerComputerName = $event.Event.EventData.Data[1].'#text'
     }
-} | Where-Object { $_.TargetAccount -like "*sdi-admin*" } | Sort-Object TimeCreated -Descending
+} | Where-Object { $_.TargetAccount -like "*user-admin*" } | Sort-Object TimeCreated -Descending
 ```
 Unlock ad account
 ```powershell
