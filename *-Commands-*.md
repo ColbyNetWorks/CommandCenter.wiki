@@ -372,3 +372,8 @@ Diskpart
 Select Disk #
 Clean
 ```
+
+AD User Groups / Permissions
+```powershell```
+Get-ADPrincipalGroupMembership USERNAME | Select Name
+```
