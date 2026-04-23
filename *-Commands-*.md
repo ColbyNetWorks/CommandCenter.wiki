@@ -61,6 +61,15 @@ check hybrid joined cmd
 ```powershell
 dsregcmd /status
 ```
+Computer Hash Autopilot
+```powershell
+Shift + F10
+powershell
+Set-ExecutionPolicy Bypass -Scope Process -Force
+Install-Script -Name Get-WindowsAutopilotInfo -Force
+Get-WindowsAutopilotInfo.ps1 -OutputFile D:\HWID.csv
+```
+
 ```powershell
 GPresult for a user
 ```
