@@ -383,6 +383,6 @@ Clean
 ```
 
 AD User Groups / Permissions
-```powershell```
+```powershell
 Get-ADPrincipalGroupMembership USERNAME | Select Name
 ```
