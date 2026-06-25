@@ -386,3 +386,73 @@ AD User Groups / Permissions
 ```powershell
 Get-ADPrincipalGroupMembership USERNAME | Select Name
 ```
+
+Shared Mailbox Export Send As, Send on Behalf, and Full Permissions access
+```powershell
+
+$Results = @()
+
+Get-Mailbox -RecipientTypeDetails SharedMailbox | ForEach-Object {
+
+    $Mailbox = $_
+
+    # Full Access
+    $fullAccess = Get-MailboxPermission -Identity $Mailbox.PrimarySmtpAddress -ErrorAction SilentlyContinue |
+    Where-Object {
+        $_.AccessRights -contains "FullAccess" -and
+        $_.User -ne "NT AUTHORITY\SELF" -and
+        $_.IsInherited -eq $false
+    } |
+    ForEach-Object {
+        [PSCustomObject]@{
+            Mailbox    = $Mailbox.PrimarySmtpAddress
+            Permission = "Full Access"
+            User       = $_.User
+        }
+    }
+
+    # Send As
+    $sendAs = Get-RecipientPermission -Identity $Mailbox.PrimarySmtpAddress -ErrorAction SilentlyContinue |
+    Where-Object {
+        $_.Trustee -ne "NT AUTHORITY\SELF" -and
+        $_.AccessRights -contains "SendAs"
+    } |
+    ForEach-Object {
+        [PSCustomObject]@{
+            Mailbox    = $Mailbox.PrimarySmtpAddress
+            Permission = "Send As"
+            User       = $_.Trustee
+        }
+    }
+
+    # Send On Behalf
+    $sendOnBehalf = foreach ($User in $Mailbox.GrantSendOnBehalfTo) {
+        try {
+            $ResolvedUser = (Get-Recipient $User -ErrorAction Stop).PrimarySmtpAddress
+        }
+        catch {
+            $ResolvedUser = $User
+        }
+
+        [PSCustomObject]@{
+            Mailbox    = $Mailbox.PrimarySmtpAddress
+            Permission = "Send On Behalf"
+            User       = $ResolvedUser
+        }
+    }
+
+    # Safely add results
+    $Results += @($fullAccess)
+    $Results += @($sendAs)
+    $Results += @($sendOnBehalf)
+
+}
+
+# Export only if data exists
+if ($Results.Count -gt 0) {
+    $Results | Export-Csv "C:\SharedMailboxPermissions.csv" -NoTypeInformation
+    Write-Host "Export complete."
+} else {
+    Write-Host "No results found."
+}
+```
