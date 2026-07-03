@@ -456,3 +456,10 @@ if ($Results.Count -gt 0) {
     Write-Host "No results found."
 }
 ```
+
+Windows activation
+```powershell 
+@echo off
+cscript.exe //nologo %windir%\system32\slmgr.vbs /ipk XXXXX
+cscript.exe //nologo %windir%\system32\slmgr.vbs /ato
+```
