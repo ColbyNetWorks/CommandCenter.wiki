@@ -463,3 +463,22 @@ Windows activation
 cscript.exe //nologo %windir%\system32\slmgr.vbs /ipk XXXXX
 cscript.exe //nologo %windir%\system32\slmgr.vbs /ato
 ```
+
+AD Export All Users & get OU
+```powershell
+Import-Module ActiveDirectory
+
+Get-ADUser -Filter * -Properties UserPrincipalName,EmailAddress,Enabled |
+    Select-Object `
+        Name,
+        SamAccountName,
+        UserPrincipalName,
+        EmailAddress,
+        Enabled,
+        @{Name="Location";Expression={
+            ($_.DistinguishedName -split ',') |
+            Where-Object { $_ -like 'OU=*' } |
+            Select-Object -First 1
+        }} |
+    Export-Csv "C:\Temp\AD_Users.csv" -NoTypeInformation -Encoding UTF8
+```
