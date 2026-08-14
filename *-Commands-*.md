@@ -482,3 +482,7 @@ Get-ADUser -Filter * -Properties UserPrincipalName,EmailAddress,Enabled |
         }} |
     Export-Csv "C:\Temp\AD_Users.csv" -NoTypeInformation -Encoding UTF8
 ```
+Show mounted volumes \Volume{#######-#####-####-####-########}
+```powershell
+Get-CimInstance Win32_Volume | Select-Object DeviceID, DriveLetter, Label, Capacity
+```
