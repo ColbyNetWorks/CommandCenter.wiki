@@ -486,3 +486,11 @@ Show mounted volumes \Volume{#######-#####-####-####-########}
 ```powershell
 Get-CimInstance Win32_Volume | Select-Object DeviceID, DriveLetter, Label, Capacity
 ```
+Search system logs for Volume
+```powershell
+$Volume = '#######-#####-####-####-########'
+
+Get-WinEvent -FilterHashtable @{LogName='System'} |
+    Where-Object { $_.Message -match $Volume } |
+    Format-List TimeCreated, Id, ProviderName, LevelDisplayName, Message
+```
