@@ -69,9 +69,9 @@ Set-ExecutionPolicy Bypass -Scope Process -Force
 Install-Script -Name Get-WindowsAutopilotInfo -Force
 Get-WindowsAutopilotInfo.ps1 -OutputFile D:\HWID.csv
 ```
-
-```powershell
 GPresult for a user
+```powershell
+gpresult /USER DOMAIN\USERNAME/R
 ```
 gpresult from another workstation
 ```powershell
