@@ -494,3 +494,8 @@ Get-WinEvent -FilterHashtable @{LogName='System'} |
     Where-Object { $_.Message -match $Volume } |
     Format-List TimeCreated, Id, ProviderName, LevelDisplayName, Message
 ```
+
+Get AD Member of groups
+```powershell
+Get-ADPrincipalGroupMembership USERNAME | Select Name
+```
