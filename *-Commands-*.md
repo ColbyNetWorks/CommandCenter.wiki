@@ -499,3 +499,11 @@ Get AD Member of groups
 ```powershell
 Get-ADPrincipalGroupMembership USERNAME | Select Name
 ```
+Check the Volume Shadow Copy Service VSS writers for any errors or service related issue
+```powershell
+vssadmin list writers
+```
+check volume shadow copy service 
+```powershell
+vssadmin list shadows
+```
