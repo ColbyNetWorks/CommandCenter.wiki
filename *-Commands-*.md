@@ -517,3 +517,15 @@ Get-ADUser -Filter * -Properties DisplayName,Department,Enabled,LastLogonDate,Ma
   @{Name='Manager';Expression={if ($_.Manager) {(Get-ADUser $_.Manager -ErrorAction SilentlyContinue).Name}}} |
  Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
 ```
+0365 User Export MS Graph Powershell7
+```powershell
+Connect-MgGraph -Scopes 'User.Read.All','AuditLog.Read.All','Directory.Read.All'
+$ReviewDate = Get-Date -Format 'yyyyMMdd'
+$Properties = @('id','displayName','userPrincipalName','accountEnabled','userType','createdDateTime','employeeId','department','assignedLicenses','onPremisesSyncEnabled','signInActivity')
+Get-MgUser -All -Property $Properties |
+ Select-Object DisplayName,UserPrincipalName,AccountEnabled,UserType,CreatedDateTime,EmployeeId,Department,OnPremisesSyncEnabled,
+  @{Name='LicenseCount';Expression={$_.AssignedLicenses.Count}},
+  @{Name='LastSuccessfulSignIn';Expression={$_.SignInActivity.LastSuccessfulSignInDateTime}} |
+ Export-Csv "C:\Temp\M365_Users_$ReviewDate.csv" -NoTypeInformation -Encoding UTF8
+Disconnect-MgGraph
+```
