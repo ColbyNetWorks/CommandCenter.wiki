@@ -507,3 +507,13 @@ check volume shadow copy service
 ```powershell
 vssadmin list shadows
 ```
+
+List AD Users 
+```powershell 
+$ReviewDate = Get-Date -Format 'yyyyMMdd'
+$OutputPath = "C:\Temp\AD_Users_$ReviewDate.csv"
+Get-ADUser -Filter * -Properties DisplayName,Department,Enabled,LastLogonDate,Manager,whenCreated,PasswordLastSet,UserPrincipalName |
+ Select-Object Name,SamAccountName,UserPrincipalName,DisplayName,Department,Enabled,LastLogonDate,whenCreated,PasswordLastSet,
+  @{Name='Manager';Expression={if ($_.Manager) {(Get-ADUser $_.Manager -ErrorAction SilentlyContinue).Name}}} |
+ Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
+```
