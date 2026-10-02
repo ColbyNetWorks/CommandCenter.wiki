@@ -529,3 +529,65 @@ Get-MgUser -All -Property $Properties |
  Export-Csv "C:\Temp\M365_Users_$ReviewDate.csv" -NoTypeInformation -Encoding UTF8
 Disconnect-MgGraph
 ```
+MFA Report MS Graph Powershell 7
+```powershell
+# Connect to Microsoft Graph
+Connect-MgGraph -Scopes "User.Read.All","UserAuthenticationMethod.Read.All"
+
+# Output location
+$OutputPath = "C:\Temp\mfa report1.csv"
+
+# Create output folder if it doesn't exist
+New-Item -ItemType Directory -Path "C:\Temp" -Force | Out-Null
+
+# Get all users
+$users = Get-MgUser -All -Property Id,DisplayName,UserPrincipalName,AccountEnabled
+
+# Build MFA report
+$report = foreach ($user in $users) {
+
+    try {
+        $methods = @(Get-MgUserAuthenticationMethod -UserId $user.Id)
+
+        # Exclude password and email authentication methods
+        $mfaMethods = $methods | Where-Object {
+            $_.AdditionalProperties.'@odata.type' -notin @(
+                '#microsoft.graph.passwordAuthenticationMethod',
+                '#microsoft.graph.emailAuthenticationMethod'
+            )
+        }
+
+        [PSCustomObject]@{
+            DisplayName       = $user.DisplayName
+            UserPrincipalName = $user.UserPrincipalName
+            AccountEnabled    = $user.AccountEnabled
+            MFARegistered     = ($mfaMethods.Count -gt 0)
+            MFAMethods        = ($mfaMethods | ForEach-Object {
+                $_.AdditionalProperties.'@odata.type'
+            }) -join '; '
+        }
+    }
+    catch {
+        [PSCustomObject]@{
+            DisplayName       = $user.DisplayName
+            UserPrincipalName = $user.UserPrincipalName
+            AccountEnabled    = $user.AccountEnabled
+            MFARegistered     = "ERROR"
+            MFAMethods        = $_.Exception.Message
+        }
+    }
+}
+
+# Export to CSV
+$report | Export-Csv $OutputPath -NoTypeInformation -Encoding UTF8
+
+Write-Host ""
+Write-Host "MFA report successfully exported to:"
+Write-Host $OutputPath
+Write-Host ""
+Write-Host "Total users: $($report.Count)"
+Write-Host "MFA registered: $(($report | Where-Object MFARegistered -eq $true).Count)"
+Write-Host "MFA not registered: $(($report | Where-Object MFARegistered -eq $false).Count)"
+```
+
+
