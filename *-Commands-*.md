@@ -590,4 +590,108 @@ Write-Host "MFA registered: $(($report | Where-Object MFARegistered -eq $true).C
 Write-Host "MFA not registered: $(($report | Where-Object MFARegistered -eq $false).Count)"
 ```
 
+Export AD Groups & Members
+```powershell
+
+# Output file
+$OutputPath = "C:\Temp\AD_Group_Members1.csv"
+
+# Create output directory if needed
+$null = New-Item -Path (Split-Path $OutputPath) -ItemType Directory -Force
+
+$Results = foreach ($Group in Get-ADGroup -Filter * -Properties GroupCategory, GroupScope) {
+
+    try {
+        # Direct members only
+        $Members = @(Get-ADGroupMember -Identity $Group -ErrorAction Stop)
+
+        # Uncomment for recursive membership:
+        # $Members = @(Get-ADGroupMember -Identity $Group -Recursive -ErrorAction Stop)
+    }
+    catch {
+        Write-Warning "Failed to get members for group '$($Group.Name)': $($_.Exception.Message)"
+        continue
+    }
+
+    # Include empty groups
+    if ($Members.Count -eq 0) {
+        [PSCustomObject]@{
+            GroupName     = $Group.Name
+            GroupCategory = $Group.GroupCategory
+            GroupScope    = $Group.GroupScope
+            GroupDN       = $Group.DistinguishedName
+
+            MemberType    = "Empty"
+            MemberName    = $null
+            MemberDN      = $null
+
+            Username      = $null
+            FirstName     = $null
+            LastName      = $null
+            Enabled       = $null
+            Email         = $null
+        }
+
+        continue
+    }
+
+    foreach ($Member in $Members) {
+
+        $Username  = $null
+        $FirstName = $null
+        $LastName  = $null
+        $Enabled   = $null
+        $Email     = $null
+
+        if ($Member.ObjectClass -eq "user") {
+
+            try {
+                $User = Get-ADUser `
+                    -Identity $Member.DistinguishedName `
+                    -Properties GivenName,Surname,SamAccountName,Enabled,Mail `
+                    -ErrorAction Stop
+
+                $Username  = $User.SamAccountName
+                $FirstName = $User.GivenName
+                $LastName  = $User.Surname
+                $Enabled   = $User.Enabled
+                $Email     = $User.Mail
+            }
+            catch {
+                Write-Warning "Failed to retrieve user details for '$($Member.Name)': $($_.Exception.Message)"
+            }
+        }
+
+        [PSCustomObject]@{
+            GroupName     = $Group.Name
+            GroupCategory = $Group.GroupCategory
+            GroupScope    = $Group.GroupScope
+            GroupDN       = $Group.DistinguishedName
+
+            MemberType    = $Member.ObjectClass
+            MemberName    = $Member.Name
+            MemberDN      = $Member.DistinguishedName
+
+            Username      = $Username
+            FirstName     = $FirstName
+            LastName      = $LastName
+            Enabled       = $Enabled
+            Email         = $Email
+        }
+    }
+}
+
+# Export results
+$Results |
+    Sort-Object GroupName, MemberName |
+    Export-Csv -Path $OutputPath -NoTypeInformation -Encoding UTF8
+
+# Summary
+Write-Host ""
+Write-Host "====================================" -ForegroundColor Cyan
+Write-Host "Export Complete" -ForegroundColor Green
+Write-Host "Output File: $OutputPath"
+Write-Host "Total Rows : $(@($Results).Count)"
+Write-Host "====================================" -ForegroundColor Cyan
+```
 
