@@ -695,3 +695,9 @@ Write-Host "Total Rows : $(@($Results).Count)"
 Write-Host "====================================" -ForegroundColor Cyan
 ```
 
+DKIM DMARC Resolve Check
+```powerhshell
+Resolve-DnsName selector1._domainkey.domainname.com -Type CNAME
+Resolve-DnsName selector2._domainkey.domainname.com -Type CNAME
+Resolve-DnsName _dmarc.domainname.com -Type TXT
+```
