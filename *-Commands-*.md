@@ -701,3 +701,84 @@ Resolve-DnsName selector1._domainkey.domainname.com -Type CNAME
 Resolve-DnsName selector2._domainkey.domainname.com -Type CNAME
 Resolve-DnsName _dmarc.domainname.com -Type TXT
 ```
+Failed logins Powershell on AD 
+```powershell
+# Account to investigate
+$Username = "enterusernamehere"
+
+# Look back 7 days
+$StartTime = (Get-Date).AddDays(-7)
+
+Write-Host "Searching for failed login attempts for $Username..." -ForegroundColor Cyan
+
+# Logon type descriptions
+$LogonTypes = @{
+    "2"  = "Interactive"
+    "3"  = "Network"
+    "4"  = "Batch"
+    "5"  = "Service"
+    "7"  = "Unlock"
+    "8"  = "NetworkCleartext"
+    "10" = "RemoteInteractive (RDP)"
+    "11" = "CachedInteractive"
+}
+
+# Pull failed logon events
+$Events = Get-WinEvent -FilterHashtable @{
+    LogName   = 'Security'
+    ID        = 4625
+    StartTime = $StartTime
+} -ErrorAction SilentlyContinue
+
+$Results = foreach ($Event in $Events) {
+
+    $XML = [xml]$Event.ToXml()
+    $Data = @{}
+
+    foreach ($Item in $XML.Event.EventData.Data) {
+        $Data[$Item.Name] = $Item.'#text'
+    }
+
+    if ($Data.TargetUserName -ieq $Username) {
+
+        $LogonTypeText = $LogonTypes[$Data.LogonType]
+
+        if (-not $LogonTypeText) {
+            $LogonTypeText = $Data.LogonType
+        }
+
+        [PSCustomObject]@{
+            DateTime      = $Event.TimeCreated
+            Username      = $Data.TargetUserName
+            Domain        = $Data.TargetDomainName
+            LogonType     = $LogonTypeText
+            SourceIP      = $Data.IpAddress
+            Workstation   = $Data.WorkstationName
+            Status        = $Data.Status
+            SubStatus     = $Data.SubStatus
+            FailureReason = $Data.FailureReason
+            ProcessName   = $Data.ProcessName
+        }
+    }
+}
+
+if ($Results) {
+
+    Write-Host "`nFailed Logins Found:" -ForegroundColor Green
+
+    $Results |
+        Sort-Object DateTime -Descending |
+        Format-Table DateTime, Username, LogonType, SourceIP, Workstation, Status, SubStatus -AutoSize -Wrap
+
+    Write-Host "`nSummary by Source IP:" -ForegroundColor Cyan
+
+    $Results |
+        Group-Object SourceIP |
+        Sort-Object Count -Descending |
+        Select-Object Count, Name |
+        Format-Table -AutoSize
+}
+else {
+    Write-Host "No failed login attempts found for $Username in the last 7 days." -ForegroundColor Yellow
+}
+```
