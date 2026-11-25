@@ -19,6 +19,9 @@ pathping 192.168.1.1
 Connect-ExchangeOnline
 ```
 ```powershell
+outlook.exe /resetnavpane
+```
+```powershell
 Install-Module ExchangeOnlineManagement 
 ```
 ```powershell
