@@ -785,3 +785,9 @@ else {
     Write-Host "No failed login attempts found for $Username in the last 7 days." -ForegroundColor Yellow
 }
 ```
+
+File Server Folder Permissions
+```powershell
+$Path = \\SERVER\PATH\"
+Get-Acl -Path $Path | Format-List Owner, AccessToString
+```
