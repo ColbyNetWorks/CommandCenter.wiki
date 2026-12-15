@@ -791,3 +791,185 @@ File Server Folder Permissions
 $Path = \\SERVER\PATH\"
 Get-Acl -Path $Path | Format-List Owner, AccessToString
 ```
+
+
+```powershell
+
+param(
+  [Parameter(Mandatory=$true)]
+  [string]$User,
+
+  [string]$OutputPath = (Get-Location).Path
+)
+
+Import-Module ExchangeOnlineManagement -ErrorAction Stop
+
+# Prompt for login (interactive/MFA friendly)
+Connect-ExchangeOnline
+
+# Resolve user identity once
+$userRec = Get-Recipient -Identity $User -ErrorAction Stop
+$userUpn = $userRec.PrimarySmtpAddress.ToString()
+$userDn  = $userRec.DistinguishedName
+$userSam = $userRec.Alias
+
+Write-Host ("Reporting for: {0} <{1}>" -f $userRec.DisplayName, $userUpn) -ForegroundColor Cyan
+
+if (-not (Test-Path $OutputPath)) { New-Item -ItemType Directory -Path $OutputPath | Out-Null }
+$ts = Get-Date -Format "yyyyMMdd-HHmmss"
+
+function Test-MatchUserString {
+  param(
+    [string]$Value,
+    [string]$Upn,
+    [string]$Dn,
+    [string]$Sam
+  )
+
+  if ([string]::IsNullOrWhiteSpace($Value)) { return $false }
+
+  $v   = $Value.ToLower()
+  $upn = $Upn.ToLower()
+  $dn  = $Dn.ToLower()
+  $sam = $Sam.ToLower()
+
+  # Match common formats: UPN/email, DN, DOMAIN\sam, or just sam
+  return (
+    $v -eq $upn -or
+    $v -eq $dn  -or
+    $v -match ("\\{0}$" -f [regex]::Escape($sam)) -or
+    $v -eq $sam -or
+    $v -like ("*{0}*" -f $upn)
+  )
+}
+
+# Combined results container
+$results = New-Object System.Collections.Generic.List[object]
+
+# -------------------------
+# 1) DL / mail-enabled group membership (direct)
+# -------------------------
+Write-Host "Scanning email-enabled groups (DLs + mail-enabled security)..." -ForegroundColor Cyan
+
+$dgTypes = @("MailUniversalDistributionGroup","MailUniversalSecurityGroup","MailNonUniversalGroup")
+$allDGs  = Get-Recipient -ResultSize Unlimited -RecipientTypeDetails $dgTypes
+
+foreach ($g in $allDGs) {
+  try {
+    $members = Get-DistributionGroupMember -Identity $g.Identity -ResultSize Unlimited -ErrorAction Stop
+    if ($members.PrimarySmtpAddress -contains $userUpn) {
+      $results.Add([pscustomobject]@{
+        User          = $userUpn
+        RecordType    = "Group"
+        Category      = "Distribution/MailEnabledSecurity"
+        Name          = $g.DisplayName
+        PrimarySmtp   = $g.PrimarySmtpAddress
+        Details       = $g.RecipientTypeDetails
+        FullAccess    = $null
+        SendAs        = $null
+        SendOnBehalf  = $null
+      })
+    }
+  } catch { }
+}
+
+# -------------------------
+# 2) Microsoft 365 Groups membership (best-effort)
+# -------------------------
+Write-Host "Scanning Microsoft 365 Groups (best-effort)..." -ForegroundColor Cyan
+
+try {
+  $allUnified = Get-UnifiedGroup -ResultSize Unlimited -ErrorAction Stop
+  foreach ($ug in $allUnified) {
+    try {
+      $links = Get-UnifiedGroupLinks -Identity $ug.Identity -LinkType Members -ResultSize Unlimited -ErrorAction Stop
+      if ($links.PrimarySmtpAddress -contains $userUpn) {
+        $results.Add([pscustomobject]@{
+          User          = $userUpn
+          RecordType    = "Group"
+          Category      = "Microsoft365Group"
+          Name          = $ug.DisplayName
+          PrimarySmtp   = $ug.PrimarySmtpAddress
+          Details       = "Microsoft365Group"
+          FullAccess    = $null
+          SendAs        = $null
+          SendOnBehalf  = $null
+        })
+      }
+    } catch { }
+  }
+} catch {
+  Write-Host "Unified group cmdlets not available in this session/tenant." -ForegroundColor Yellow
+}
+
+# -------------------------
+# 3) Shared mailbox access (FullAccess, SendAs, SendOnBehalf)
+# -------------------------
+Write-Host "Scanning shared mailbox access (FullAccess/SendAs/SendOnBehalf)..." -ForegroundColor Cyan
+
+$sharedMailboxes = Get-Mailbox -RecipientTypeDetails SharedMailbox -ResultSize Unlimited
+
+foreach ($mbx in $sharedMailboxes) {
+
+  # FullAccess
+  $hasFull = $false
+  try {
+    $fullPerms = Get-MailboxPermission -Identity $mbx.Identity -ErrorAction Stop |
+      Where-Object { $_.AccessRights -contains "FullAccess" -and $_.Deny -eq $false -and $_.IsInherited -eq $false }
+
+    foreach ($p in $fullPerms) {
+      if (Test-MatchUserString -Value $p.User.ToString() -Upn $userUpn -Dn $userDn -Sam $userSam) { $hasFull = $true; break }
+    }
+  } catch { }
+
+  # SendAs
+  $hasSendAs = $false
+  try {
+    $sendAsPerms = Get-RecipientPermission -Identity $mbx.Identity -ErrorAction Stop |
+      Where-Object { $_.AccessRights -contains "SendAs" -and $_.Deny -eq $false }
+
+    foreach ($p in $sendAsPerms) {
+      if (Test-MatchUserString -Value $p.Trustee.ToString() -Upn $userUpn -Dn $userDn -Sam $userSam) { $hasSendAs = $true; break }
+    }
+  } catch { }
+
+  # SendOnBehalf
+  $hasSendOnBehalf = $false
+  try {
+    $sob = (Get-Mailbox -Identity $mbx.Identity -ErrorAction Stop).GrantSendOnBehalfTo
+    if ($sob) {
+      foreach ($entry in $sob) {
+        if (Test-MatchUserString -Value $entry.ToString() -Upn $userUpn -Dn $userDn -Sam $userSam) { $hasSendOnBehalf = $true; break }
+      }
+    }
+  } catch { }
+
+  if ($hasFull -or $hasSendAs -or $hasSendOnBehalf) {
+    $results.Add([pscustomobject]@{
+      User          = $userUpn
+      RecordType    = "SharedMailbox"
+      Category      = "SharedMailboxAccess"
+      Name          = $mbx.DisplayName
+      PrimarySmtp   = $mbx.PrimarySmtpAddress
+      Details       = $null
+      FullAccess    = $hasFull
+      SendAs        = $hasSendAs
+      SendOnBehalf  = $hasSendOnBehalf
+    })
+  }
+}
+
+# -------------------------
+# Export ONE combined CSV
+# -------------------------
+$outFile = Join-Path $OutputPath ("UserMailAccess_Combined_{0}.csv" -f $ts)
+
+$results |
+  Sort-Object RecordType, Category, Name |
+  Export-Csv -NoTypeInformation -Path $outFile
+
+Write-Host "Exported combined report:" -ForegroundColor Green
+Write-Host ("  {0}" -f $outFile)
+
+Disconnect-ExchangeOnline -Confirm:$false
+```
