@@ -223,6 +223,10 @@ Start a program: C:\Windows\System32\shutdown.exe Arguments: /r
 ```
 
 UPDATES:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+```
+
 (module allows you to manage Windows updates using PowerShell command)
 ```powershell
 Install-Module PSWindowsUpdate
