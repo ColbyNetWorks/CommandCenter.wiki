@@ -233,7 +233,7 @@ Install-Module PSWindowsUpdate
 ```
 This command queries the system for any available updates 
 ```powershell
-Get-WindowsUpdates
+Get-WindowsUpdate
 ```
 this command automatically installs the updates found by Get-WindowsUpdates
 ```powershell
